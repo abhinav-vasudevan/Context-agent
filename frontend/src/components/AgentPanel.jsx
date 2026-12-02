@@ -21,7 +21,8 @@ function inline(text, keyBase) {
 
 export function Markdown({ text }) {
   const blocks = useMemo(() => {
-    const lines = (text || '').replace(/\r/g, '').split('\n');
+    // models sometimes decorate replies with emoji; the product never shows them
+    const lines = (text || '').replace(/\r/g, '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]️?‍?/gu, '').split('\n');
     const res = []; let para = []; let list = []; let code = null;
     const flushPara = () => { if (para.length) { res.push({ t: 'p', v: para.join(' ') }); para = []; } };
     const flushList = () => { if (list.length) { res.push({ t: 'ul', v: list }); list = []; } };
@@ -40,7 +41,7 @@ export function Markdown({ text }) {
     return res;
   }, [text]);
   return (
-    <div className="prose-agent text-[13px] leading-[1.6] text-ink-2">
+    <div className="prose-agent text-[14.5px] leading-[1.6] text-ink-2">
       {blocks.map((b, i) => {
         if (b.t === 'p') return <p key={i}>{inline(b.v, i)}</p>;
         if (b.t === 'h') return <h4 key={i}>{inline(b.v, i)}</h4>;
@@ -78,15 +79,15 @@ function ActionRow({ kind, arg, result, live, lines, calls, onOpen, onDiff }) {
         ) : (
           <span className="mono text-ink truncate">{arg}</span>
         )}
-        {path && <span className="mono text-[10px] text-ink-3 tnum">{calls.get(path)}</span>}
+        {path && <span className="mono text-[11.5px] text-ink-3 tnum">{calls.get(path)}</span>}
         <span className="ml-auto text-2xs text-ink-4 tnum whitespace-nowrap">
           {live && lines ? `${lines} lines` : result?.lines ? `${result.lines} lines` : ''}
         </span>
         {result && !live && (result.ok ? <CircleCheck size={12} className="text-ok flex-none" /> : <CircleAlert size={12} className="text-danger flex-none" />)}
       </div>
-      {failed && <p className="mt-1 text-2xs text-[#e3a49d] mono whitespace-pre-wrap break-words line-clamp-4">{result.message}</p>}
+      {failed && <p className="mt-1 text-2xs text-danger-soft mono whitespace-pre-wrap break-words line-clamp-4">{result.message}</p>}
       {kind === 'RUN' && result && !failed && result.message && (
-        <pre className="mt-1 text-[11px] text-ink-3 mono whitespace-pre-wrap break-words line-clamp-6">{result.message.split('\n').slice(2).join('\n').trim()}</pre>
+        <pre className="mt-1 text-[12.5px] text-ink-3 mono whitespace-pre-wrap break-words line-clamp-6">{result.message.split('\n').slice(2).join('\n').trim()}</pre>
       )}
     </div>
   );
@@ -120,7 +121,7 @@ function PlanCard({ msg, steps, status, onApprove, calls, onOpen }) {
     <div className="rounded-xl border border-line-2 bg-panel overflow-hidden anim-in">
       <div className="px-3.5 pt-3 pb-2 flex items-center gap-2">
         <ListChecks size={15} className="text-brass" />
-        <h3 className="text-[13px] font-semibold text-ink">Plan</h3>
+        <h3 className="text-[14.5px] font-semibold text-ink">Plan</h3>
         <span className="ml-auto text-2xs text-ink-3">{steps.length} {steps.length === 1 ? 'file' : 'files'}</span>
       </div>
       {approach.length > 0 ? (
@@ -131,8 +132,8 @@ function PlanCard({ msg, steps, status, onApprove, calls, onOpen }) {
           {steps.map((s) => (
             <li key={s.step_number} className="flex items-center gap-2.5 px-3.5 py-1">
               <StepMark status={s.status} />
-              <button className={`mono text-[12px] truncate text-left ${s.status === 'skipped' ? 'line-through text-ink-4' : 'text-ink hover:text-brass-2'}`} onClick={() => onOpen(s.file_path)}>{s.file_path}</button>
-              <span className="mono text-[10px] text-ink-3 tnum">{calls.get(s.file_path)}</span>
+              <button className={`mono text-[13.5px] truncate text-left ${s.status === 'skipped' ? 'line-through text-ink-4' : 'text-ink hover:text-brass-2'}`} onClick={() => onOpen(s.file_path)}>{s.file_path}</button>
+              <span className="mono text-[11.5px] text-ink-3 tnum">{calls.get(s.file_path)}</span>
               <span className="ml-auto text-2xs text-ink-3 truncate max-w-[45%]">{s.description !== s.file_path ? s.description : ''}</span>
             </li>
           ))}
@@ -215,8 +216,8 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
 
   return (
     <aside className="h-full flex flex-col bg-panel min-h-0" aria-label="Agent">
-      <div className="h-9 flex-none flex items-center gap-2 px-3 border-b border-line">
-        <h2 className="text-[12.5px] font-semibold text-ink">Agent</h2>
+      <div className="h-11 flex-none flex items-center gap-2 px-4 border-b border-line">
+        <h2 className="text-[14px] font-semibold text-ink">Agent</h2>
         <span className="text-2xs text-ink-3 truncate">{busy ? (detail ? detail.replace(/\.\.\.$|…$/, '') : 'Working') : docsMode ? 'Ask about your documents' : 'Ready'}</span>
         {busy && <button className="ml-auto icon-btn" title="Stop" onClick={actions.stop}><Square size={12} /></button>}
       </div>
@@ -225,7 +226,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
         onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60; }}>
         {empty && (
           <div className="pt-6">
-            <h3 className="text-[15px] font-semibold text-ink tracking-[-0.01em]">{docsMode ? 'Ask your documents anything' : 'What should we build?'}</h3>
+            <h3 className="text-[17px] font-semibold text-ink tracking-[-0.01em]">{docsMode ? 'Ask your documents anything' : 'What should we build?'}</h3>
             <p className="mt-1.5 text-xs text-ink-3 leading-relaxed">
               {docsMode ? 'Attach PDFs, text or markdown and ask questions. Large documents are read in chunks, so nothing is cut off.'
                 : 'Describe the program or the change. The agent proposes a short plan, writes the files once you approve, checks them automatically and fixes what it finds.'}
@@ -243,7 +244,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
           if (m.role === 'user') {
             return (
               <div key={m.id} className="flex justify-end anim-in">
-                <div className="max-w-[88%] rounded-xl rounded-br-sm bg-raised border border-line px-3 py-2 text-[13px] text-ink whitespace-pre-wrap leading-[1.55]">
+                <div className="max-w-[88%] rounded-xl rounded-br-sm bg-raised border border-line px-3 py-2 text-[14.5px] text-ink whitespace-pre-wrap leading-[1.55]">
                   {m.text}
                   {m.attachments?.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{m.attachments.map((a) => <span key={a} className="text-2xs text-ink-3 inline-flex items-center gap-1"><Paperclip size={10} />{a}</span>)}</div>}
                 </div>
@@ -251,7 +252,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
             );
           }
           if (m.role === 'system') {
-            return <div key={m.id} className="flex gap-2 items-start text-xs text-[#e3a49d] rounded-lg border border-danger/35 bg-danger-tint px-3 py-2 anim-in"><TriangleAlert size={13} className="mt-0.5 flex-none" />{m.text}</div>;
+            return <div key={m.id} className="flex gap-2 items-start text-xs text-danger-soft rounded-lg border border-danger/35 bg-danger-tint px-3 py-2 anim-in"><TriangleAlert size={13} className="mt-0.5 flex-none" />{m.text}</div>;
           }
           if (m.role === 'checks') return <ChecksNote key={m.id} data={m.data} />;
           if (m.kind === 'plan') {
@@ -263,7 +264,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
 
         {permission && (
           <div className="rounded-xl border border-brass/50 bg-brass-tint px-3.5 py-3 anim-in">
-            <div className="flex items-center gap-2 text-[13px] font-medium text-ink"><ShieldCheck size={15} className="text-brass" /> Permission needed</div>
+            <div className="flex items-center gap-2 text-[14.5px] font-medium text-ink"><ShieldCheck size={15} className="text-brass" /> Permission needed</div>
             <p className="mt-1 text-xs text-ink-2">{permission.question}</p>
             <div className="mt-2.5 flex gap-2">
               <button className="btn btn-primary h-7" onClick={() => actions.respondPermission(true)}>Allow</button>
@@ -273,7 +274,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
         )}
         {inputReq && (
           <div className="rounded-xl border border-line-2 bg-raised px-3.5 py-3 anim-in">
-            <div className="flex items-center gap-2 text-[13px] font-medium text-ink"><SquareTerminal size={15} className="text-brass" /> The program is waiting for input</div>
+            <div className="flex items-center gap-2 text-[14.5px] font-medium text-ink"><SquareTerminal size={15} className="text-brass" /> The program is waiting for input</div>
             <p className="mt-1 text-xs text-ink-3">{inputReq.prompt || 'Type a reply in the Terminal panel.'}</p>
             <button className="mt-2 btn h-7" onClick={actions.cancelInput}>Stop the program</button>
           </div>
@@ -295,7 +296,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
           <textarea ref={composerRef} rows={2} value={draft} onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }}
             placeholder={busy ? 'The agent is working — you can follow up when it finishes' : docsMode ? 'Ask about your documents…' : 'Describe what to build or change…'}
-            className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[13px] leading-[1.5] max-h-48 min-h-[44px] outline-none" />
+            className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1 text-[14.5px] leading-[1.5] max-h-48 min-h-[44px] outline-none" />
           <div className="flex items-center gap-1 px-1.5 pb-1.5">
             <input ref={fileInput} type="file" multiple hidden onChange={(e) => { setFiles((x) => [...x, ...Array.from(e.target.files || [])]); e.target.value = ''; }} />
             <button type="button" className="icon-btn" title="Attach documents" onClick={() => fileInput.current?.click()}><Paperclip size={14} /></button>

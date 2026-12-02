@@ -45,6 +45,9 @@ LOOP_VARIANTS = {"agent", "no_checks", "no_plan"}
 # ── Environment setup (must run before the agent's modules are imported) ──
 
 def prepare_agent_env(variant: str = "agent"):
+    import os
+    # isolate from the user's in-app model choice: benchmarks always use BENCH_MODEL on Ollama
+    os.environ["CONTEXT_AGENT_HOME"] = str(settings.RESULTS_DIR / ".agent_home")
     sys.path.insert(0, str(settings.REPO_ROOT))
     import config
     config.OLLAMA_MODEL = settings.BENCH_MODEL   # read as a default arg at import time

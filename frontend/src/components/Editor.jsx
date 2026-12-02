@@ -10,7 +10,7 @@ const BrainGraph = lazy(() => import('./BrainGraph'));
 export const EditorTabs = memo(function EditorTabs({ tabs, active, changes, onActivate, onClose }) {
   if (!tabs.length) return null;
   return (
-    <div className="h-9 flex-none flex items-stretch bg-panel border-b border-line overflow-x-auto" role="tablist">
+    <div className="h-10 flex-none flex items-stretch bg-panel border-b border-line overflow-x-auto" role="tablist">
       {tabs.map((t) => {
         const on = t.id === active;
         const label = t.kind === 'brain' ? 'Project Brain' : basename(t.path);
@@ -18,7 +18,7 @@ export const EditorTabs = memo(function EditorTabs({ tabs, active, changes, onAc
         const ch = t.path && changes[t.path];
         return (
           <div key={t.id} role="tab" aria-selected={on}
-            className={`group relative flex items-center gap-2 pl-3 pr-1.5 border-r border-line text-[12.5px] cursor-default select-none ${on ? 'bg-bg text-ink' : 'text-ink-3 hover:text-ink-2 hover:bg-hover/50'}`}
+            className={`group relative flex items-center gap-2 pl-3 pr-1.5 border-r border-line text-[14px] cursor-default select-none ${on ? 'bg-bg text-ink' : 'text-ink-3 hover:text-ink-2 hover:bg-hover/50'}`}
             onMouseDown={(e) => { if (e.button === 1) { e.preventDefault(); onClose(t.id); } }}
             onClick={() => onActivate(t.id)} title={t.path || label}>
             {on && <span className="absolute inset-x-0 top-0 h-[2px] bg-brass" />}
@@ -57,14 +57,14 @@ export const CodeView = memo(function CodeView({ path, entry, jump, calls }) {
 
   return (
     <div className="h-full flex flex-col min-h-0">
-      <div className="h-7 flex-none flex items-center gap-3 px-4 text-2xs text-ink-3 border-b border-line bg-bg">
+      <div className="h-8 flex-none flex items-center gap-3 px-5 text-2xs text-ink-3 border-b border-line bg-bg">
         <span className="mono text-ink-2">{path}</span>
         <span className="mono tnum">{calls.get(path)}</span>
         <span className="ml-auto tnum">{tokens.length} lines</span>
         <span>{languageLabel(path)}</span>
         {marks.size > 0 && <span className="text-brass">{marks.size} changed in last edit</span>}
       </div>
-      <div ref={scroller} className="flex-1 overflow-auto mono text-[12.5px] py-2 bg-bg">
+      <div ref={scroller} className="flex-1 overflow-auto mono text-[14px] py-2 bg-bg">
         {chunks.map((start) => (
           <div key={start} className="code-chunk" style={{ containIntrinsicSize: `auto ${Math.min(CHUNK, tokens.length - start) * 20}px` }}>
             {tokens.slice(start, start + CHUNK).map((line, k) => {
@@ -104,12 +104,12 @@ export const DiffView = memo(function DiffView({ path, entry }) {
   flush();
   return (
     <div className="h-full flex flex-col min-h-0">
-      <div className="h-7 flex-none flex items-center gap-3 px-4 text-2xs text-ink-3 border-b border-line bg-bg">
+      <div className="h-8 flex-none flex items-center gap-3 px-5 text-2xs text-ink-3 border-b border-line bg-bg">
         <span className="mono text-ink-2">{path}</span>
         <span>Changes this session</span>
         <span className="ml-auto mono tnum"><span className="text-ok">+{added}</span> <span className="text-danger">−{removed}</span></span>
       </div>
-      <div className="flex-1 overflow-auto mono text-[12.5px] py-2 bg-bg">
+      <div className="flex-1 overflow-auto mono text-[14px] py-2 bg-bg">
         {added === 0 && removed === 0 && <p className="px-6 py-4 font-sans text-xs text-ink-3">No changes to this file in this session.</p>}
         {rows.map((r, i) => r.type === 'gap' ? (
           <div key={`g${i}`} className="code-line text-ink-4 bg-panel/60"><span className="code-gutter" /><span className="code-text font-sans text-2xs">{r.count} unchanged lines</span></div>

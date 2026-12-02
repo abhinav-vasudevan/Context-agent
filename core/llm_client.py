@@ -45,32 +45,44 @@ class LLMClient:
         # Always set temperature — used by both Gemini and Ollama paths
         self.temperature = temperature
 
-        self.use_groq = getattr(config, "USE_GROQ", False) and getattr(config, "GROQ_API_KEY", "")
-        self.use_gemini = getattr(config, "USE_GEMINI", False) and getattr(config, "GEMINI_API_KEY", "")
+        # The provider, key and model come from what the user chose in the app
+        # (core/provider_settings.py); config.py is only the first-run fallback.
+        from core import provider_settings
+        ps = provider_settings.load()
+        self.provider = ps.provider
+        spec = ps.spec
+        self.use_groq = self.provider in ("groq", "openai")      # OpenAI-compatible chat API
+        self.use_gemini = self.provider == "gemini"
+        self.use_anthropic = self.provider == "anthropic"
+        self.timeout = httpx.Timeout(timeout=float(timeout), connect=30.0, read=float(timeout), write=30.0, pool=30.0)
 
         if self.use_groq:
-            self.groq_api_key = config.GROQ_API_KEY
-            self.model = getattr(config, "GROQ_MODEL", "llama-3.3-70b-versatile")
-            self.base_url = "https://api.groq.com/openai/v1/chat/completions"
-            # Use generous timeouts
-            self.timeout = httpx.Timeout(timeout=float(timeout), connect=30.0, read=float(timeout), write=30.0, pool=30.0)
-            log.info(f"Initialized Groq API with model {self.model}.")
+            self.groq_api_key = ps.api_key
+            self.model = ps.model or spec["default_model"] or ""
+            self.base_url = ("https://api.openai.com/v1/chat/completions" if self.provider == "openai"
+                             else "https://api.groq.com/openai/v1/chat/completions")
+            self.num_ctx = spec["context"]
+            log.info("Initialized %s API with model %s.", spec["name"], self.model)
+        elif self.use_anthropic:
+            self.api_key = ps.api_key
+            self.model = ps.model or spec["default_model"]
+            self.num_ctx = spec["context"]
+            log.info("Initialized Anthropic API with model %s.", self.model)
         elif self.use_gemini:
             if not HAS_GEMINI:
-                log.warning("google-generativeai is not installed. Run 'pip install google-generativeai'. Falling back to Ollama.")
+                log.warning("google-generativeai is not installed. Falling back to Ollama.")
                 self.use_gemini = False
             else:
-                genai.configure(api_key=config.GEMINI_API_KEY)
-                self.gemini_model = genai.GenerativeModel(
-                    model_name="gemini-2.0-flash", # Best generic coding model
-                    system_instruction=None # Set dynamically
-                )
-                self.model = "gemini-2.0-flash"
-                log.info("Initialized Google Gemini API.")
+                genai.configure(api_key=ps.api_key)
+                self.model = ps.model or "gemini-2.0-flash"
+                self.gemini_model = genai.GenerativeModel(model_name=self.model, system_instruction=None)
+                self.num_ctx = spec["context"]
+                log.info("Initialized Google Gemini API with model %s.", self.model)
 
-        if not self.use_groq and not self.use_gemini:
-            self.base_url = base_url.rstrip("/")
-            self.model = model
+        if not self.use_groq and not self.use_gemini and not self.use_anthropic:
+            self.provider = "ollama"
+            self.base_url = provider_settings.ollama_url(ps) if ps.provider == "ollama" else base_url.rstrip("/")
+            self.model = (ps.model if ps.provider == "ollama" and ps.model else model)
             self.num_ctx = num_ctx
             # Use proper httpx.Timeout with generous connect/read timeouts
             self.timeout = httpx.Timeout(
@@ -309,10 +321,15 @@ class LLMClient:
         if messages:
             # For logging/estimates, treat the whole conversation as the prompt.
             prompt = "\n\n".join(str(m.get("content", "")) for m in conversation)
+        if self.use_anthropic:
+            async for token in self._anthropic_stream(conversation, system, on_token, on_thinking, prompt):
+                yield token
+            return
+
         if self.use_groq:
             log.info(
-                "LLM request (Groq): model=%s, prompt_len=%d, system_len=%d",
-                self.model, len(prompt), len(system),
+                "LLM request (%s): model=%s, prompt_len=%d, system_len=%d",
+                "OpenAI" if self.provider == "openai" else "Groq", self.model, len(prompt), len(system),
             )
             start_time = time.monotonic()
 
@@ -331,7 +348,12 @@ class LLMClient:
                 "stream": True,
                 "temperature": self.temperature,
             }
-            if max_tokens_override is not None:
+            if self.provider == "openai":
+                # Newer OpenAI models take max_completion_tokens and only the default temperature.
+                payload.pop("temperature", None)
+                if max_tokens_override is not None:
+                    payload["max_completion_tokens"] = max_tokens_override
+            elif max_tokens_override is not None:
                 payload["max_tokens"] = max_tokens_override
             if stop:
                 payload["stop"] = stop
@@ -425,7 +447,7 @@ class LLMClient:
         if self.use_gemini:
             # Recreate model with new system instructions if changed
             self.gemini_model = genai.GenerativeModel(
-                model_name="gemini-2.0-flash",
+                model_name=self.model,
                 system_instruction=system if system else None
             )
             log.info(
@@ -611,30 +633,79 @@ class LLMClient:
             # Let generate_stream handle the errors and retries
             raise
 
+    # ── Anthropic (official SDK) ──────────────────────────────────────
+
+    async def _anthropic_stream(self, conversation, system, on_token, on_thinking, prompt) -> AsyncIterator[str]:
+        """Stream a Claude reply with the official `anthropic` SDK.
+
+        Thinking stays on (Claude Opus 5.5 always thinks; effort controls depth).
+        Refusals and auth/rate errors become readable RuntimeErrors for the UI.
+        """
+        import anthropic
+
+        log.info("LLM request (Anthropic): model=%s, prompt_len=%d, system_len=%d",
+                 self.model, len(prompt), len(system or ""))
+        start = time.monotonic()
+        client = anthropic.AsyncAnthropic(api_key=self.api_key, max_retries=3, timeout=600.0)
+        params = {
+            "model": self.model,
+            "max_tokens": 32000,
+            "messages": [{"role": m["role"], "content": m["content"]} for m in conversation],
+        }
+        if system:
+            params["system"] = system
+        if self.model.startswith(("claude-opus-5", "claude-fable", "claude-sonnet-5", "claude-haiku-5")):
+            params["output_config"] = {"effort": "high"}   # coding responds well to higher effort
+        try:
+            async with client.messages.stream(**params) as stream:
+                async for event in stream:
+                    if event.type == "content_block_delta":
+                        if event.delta.type == "text_delta" and event.delta.text:
+                            if on_token:
+                                on_token(event.delta.text)
+                            yield event.delta.text
+                        elif event.delta.type == "thinking_delta" and on_thinking and event.delta.thinking:
+                            on_thinking(event.delta.thinking)
+                final = await stream.get_final_message()
+        except anthropic.AuthenticationError:
+            raise RuntimeError("Anthropic rejected the API key. Open Settings and paste a valid key.")
+        except anthropic.PermissionDeniedError:
+            raise RuntimeError("This Anthropic API key is not allowed to use this model.")
+        except anthropic.NotFoundError:
+            raise RuntimeError(f"Model '{self.model}' is not available for this key. Pick another model in Settings.")
+        except anthropic.RateLimitError:
+            raise RuntimeError("Anthropic rate limit reached. Wait a minute and try again.")
+        except anthropic.APIConnectionError:
+            raise RuntimeError("Could not reach Anthropic. Check the internet connection.")
+
+        if final.stop_reason == "refusal":
+            raise RuntimeError("Claude declined this request.")
+        self.last_done_reason = "length" if final.stop_reason == "max_tokens" else "stop"
+        usage = final.usage
+        self.total_calls += 1
+        self.total_prompt_tokens += usage.input_tokens or 0
+        self.total_completion_tokens += usage.output_tokens or 0
+        log.info("LLM response: %d prompt + %d completion tokens, %.1fs",
+                 usage.input_tokens or 0, usage.output_tokens or 0, time.monotonic() - start)
+
     # ── Health check ──────────────────────────────────────────────────
 
     async def health_check(self) -> dict:
         """
-        Check if Ollama/Gemini is reachable and the configured model is available.
-        Returns a dict with status info for display in the UI.
+        Is the chosen model usable? For cloud providers that means a key and a
+        model are set (no paid call is made); for Ollama the server is checked.
         """
-        if getattr(self, 'use_groq', False):
+        if self.provider != "ollama":
+            from core import provider_settings
+            ps = provider_settings.load()
+            has_key = bool(ps.api_key)
             return {
-                "ollama_running": True,
-                "model_available": True,
+                "ollama_running": has_key,          # kept for older UI code: "the model backend is usable"
+                "model_available": bool(self.model),
                 "model_name": self.model,
-                "llm_provider": "groq",
-                "available_models": getattr(config, "GROQ_MODELS", []),
-                "error": None,
-            }
-
-        if getattr(self, 'use_gemini', False):
-            return {
-                "ollama_running": True, # UI expects this key to be true if backend LLM is up
-                "model_available": True,
-                "model_name": self.model,
-                "llm_provider": "gemini",
-                "error": None,
+                "llm_provider": self.provider,
+                "configured": has_key and bool(self.model),
+                "error": None if has_key and self.model else ("No API key yet — add one in Settings." if not has_key else "Pick a model in Settings."),
             }
 
         result = {

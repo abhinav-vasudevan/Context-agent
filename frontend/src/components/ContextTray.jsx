@@ -33,7 +33,7 @@ export const ContextTray = memo(function ContextTray({ context, calls, activePat
 
   return (
     <section className="flex-none border-b border-line bg-panel" aria-label="Context tray">
-      <div className="h-8 flex items-center gap-3 px-3 whitespace-nowrap overflow-hidden">
+      <div className="h-10 flex items-center gap-3 px-4 whitespace-nowrap overflow-hidden">
         <button className="flex items-center gap-1.5 text-ink-2 hover:text-ink" onClick={onToggle} aria-expanded={open}>
           {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           <span className="text-xs font-semibold">Context</span>
@@ -62,13 +62,13 @@ export const ContextTray = memo(function ContextTray({ context, calls, activePat
             const isActive = f.path === activePath;
             return (
               <button key={f.path} onClick={() => onOpen(f.path)} title={`${f.path} · ~${f.tokens.toLocaleString()} tokens`}
-                className={`index-card flex-none w-[150px] text-left px-2.5 pt-2 pb-1.5 transition-transform duration-150 hover:-translate-y-0.5 ${fresh.has(f.path) ? 'anim-pull' : ''} ${isActive ? 'ring-2 ring-brass ring-offset-2 ring-offset-[var(--panel)]' : ''}`}>
+                className={`index-card flex-none w-[184px] text-left px-3 pt-2.5 pb-2 transition-transform duration-150 hover:-translate-y-0.5 ${fresh.has(f.path) ? 'anim-pull' : ''} ${isActive ? 'ring-2 ring-brass ring-offset-2 ring-offset-[var(--panel)]' : ''}`}>
                 <div className="flex items-center justify-between">
-                  <span className="mono text-[10px] text-call tnum">{calls.get(f.path)}</span>
-                  <span className="mono text-[10px] text-[#5c4e3f] tnum">{fmtTokens(f.tokens)}</span>
+                  <span className="mono text-[11.5px] text-call tnum">{calls.get(f.path)}</span>
+                  <span className="mono text-[11.5px] text-card-soft tnum">{fmtTokens(f.tokens)}</span>
                 </div>
-                <div className="mt-1 text-[12px] font-semibold truncate leading-tight">{basename(f.path)}</div>
-                <div className="text-[10px] text-[#5c4e3f] truncate leading-tight mt-0.5">{dirname(f.path) || 'root'}</div>
+                <div className="mt-1 text-[13.5px] font-semibold truncate leading-tight">{basename(f.path)}</div>
+                <div className="text-[11.5px] text-card-soft truncate leading-tight mt-0.5">{dirname(f.path) || 'root'}</div>
               </button>
             );
           })}

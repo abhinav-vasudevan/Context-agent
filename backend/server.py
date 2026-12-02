@@ -112,6 +112,86 @@ async def update_model(req: UpdateModelRequest):
 
     return {"success": True, "model": req.model_name}
 
+class ProviderSaveRequest(BaseModel):
+    provider: str
+    model: str = ""
+    api_key: Optional[str] = None      # None keeps the saved key, "" removes it
+    ollama_url: Optional[str] = None
+
+
+class ProviderTestRequest(BaseModel):
+    provider: str
+    api_key: Optional[str] = None
+    ollama_url: Optional[str] = None
+
+
+@app.get("/api/settings/providers")
+async def get_providers():
+    """Providers, which ones have a saved key (preview only, never the key) and the active choice."""
+    from core import provider_settings
+    return provider_settings.load().public()
+
+
+@app.post("/api/settings/providers/test")
+async def test_provider(req: ProviderTestRequest):
+    """Check a key (or the local Ollama server) by listing its models — costs no tokens."""
+    from core import provider_settings
+    if req.provider not in provider_settings.PROVIDERS:
+        raise HTTPException(status_code=400, detail="Unknown provider")
+    s = provider_settings.load()
+    key = (req.api_key or "").strip() or s.keys.get(req.provider, "")
+    try:
+        models = await provider_settings.list_models(req.provider, key, req.ollama_url or s.ollama_url)
+    except RuntimeError as e:
+        return {"ok": False, "error": str(e), "models": []}
+    default = provider_settings.PROVIDERS[req.provider]["default_model"]
+    if req.provider == s.provider and s.model in models:
+        suggested = s.model                       # keep the model already in use
+    else:
+        suggested = default if default in models else (models[0] if models else None)
+    return {"ok": True, "models": models, "suggested": suggested}
+
+
+@app.post("/api/settings/providers")
+async def save_provider(req: ProviderSaveRequest):
+    """Save the provider, key and model, and switch the running agent to them immediately."""
+    from core import provider_settings
+    if req.provider not in provider_settings.PROVIDERS:
+        raise HTTPException(status_code=400, detail="Unknown provider")
+    s = provider_settings.load()
+    keys = dict(s.keys)
+    if req.api_key is not None:
+        if req.api_key.strip():
+            keys[req.provider] = req.api_key.strip()
+        else:
+            keys.pop(req.provider, None)
+    new = provider_settings.ProviderSettings(
+        provider=req.provider, model=req.model.strip(), keys=keys,
+        ollama_url=(req.ollama_url.strip() if req.ollama_url is not None else s.ollama_url),
+    )
+    if new.spec["needs_key"] and not new.api_key:
+        raise HTTPException(status_code=400, detail=f"Add your {new.spec['name']} API key first.")
+    if not new.model:
+        raise HTTPException(status_code=400, detail="Pick a model.")
+    provider_settings.save(new)
+    orchestrator.reload_llm()
+    return new.public()
+
+
+@app.delete("/api/settings/providers/{provider}/key")
+async def remove_provider_key(provider: str):
+    """Forget a saved key. If that provider was in use, fall back to the local model."""
+    from core import provider_settings
+    s = provider_settings.load()
+    keys = {k: v for k, v in s.keys.items() if k != provider}
+    new = provider_settings.ProviderSettings(s.provider, s.model, keys, s.ollama_url)
+    if s.provider == provider:
+        new = provider_settings.ProviderSettings("ollama", config.OLLAMA_MODEL, keys, s.ollama_url)
+    provider_settings.save(new)
+    orchestrator.reload_llm()
+    return new.public()
+
+
 @app.get("/api/health")
 async def health_check():
     """Check if the backend and Ollama are running."""

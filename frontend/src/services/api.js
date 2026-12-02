@@ -22,6 +22,18 @@ async function request(path, options = {}) {
 export const api = {
   // Health & Settings
   health: () => request('/api/health'),
+  getProviders: () => request('/api/settings/providers'),
+  testProvider: (provider, apiKey, ollamaUrl) =>
+    request('/api/settings/providers/test', {
+      method: 'POST',
+      body: JSON.stringify({ provider, api_key: apiKey || null, ollama_url: ollamaUrl || null }),
+    }),
+  removeProviderKey: (provider) => request(`/api/settings/providers/${provider}/key`, { method: 'DELETE' }),
+  saveProvider: ({ provider, model, apiKey, ollamaUrl }) =>
+    request('/api/settings/providers', {
+      method: 'POST',
+      body: JSON.stringify({ provider, model, api_key: apiKey === undefined ? null : apiKey, ollama_url: ollamaUrl ?? null }),
+    }),
   updateModel: (modelName) =>
     request('/api/settings/model', {
       method: 'POST',

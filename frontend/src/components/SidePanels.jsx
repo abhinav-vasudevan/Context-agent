@@ -13,7 +13,7 @@ function FileIcon({ path, className }) {
 
 function PanelHeader({ title, children }) {
   return (
-    <div className="h-9 flex-none flex items-center justify-between px-3 border-b border-line">
+    <div className="h-11 flex-none flex items-center justify-between px-4 border-b border-line">
       <h2 className="section-title">{title}</h2>
       <div className="flex items-center gap-0.5">{children}</div>
     </div>
@@ -33,7 +33,7 @@ export const Explorer = memo(function Explorer({ files, activePath, changes, inC
         const open = !collapsed.has(d.path);
         return (
           <div key={d.path}>
-            <button className="w-full flex items-center gap-1 h-[24px] pr-2 text-ink-2 hover:bg-hover hover:text-ink" style={{ paddingLeft: 8 + depth * 12 }} onClick={() => toggle(d.path)}>
+            <button className="w-full flex items-center gap-1 h-[28px] pr-2 text-ink-2 hover:bg-hover hover:text-ink" style={{ paddingLeft: 8 + depth * 12 }} onClick={() => toggle(d.path)}>
               {open ? <ChevronDown size={13} className="text-ink-4" /> : <ChevronRight size={13} className="text-ink-4" />}
               {open ? <FolderOpen size={14} className="text-brass/80" /> : <Folder size={14} className="text-brass/80" />}
               <span className="truncate">{d.name}</span>
@@ -47,14 +47,14 @@ export const Explorer = memo(function Explorer({ files, activePath, changes, inC
         const active = f === activePath;
         return (
           <button key={f} onClick={() => onOpen(f)} title={f}
-            className={`group w-full flex items-center gap-1.5 h-[24px] pr-2 text-left ${active ? 'bg-hover text-ink' : 'text-ink-2 hover:bg-hover/70 hover:text-ink'}`}
+            className={`group w-full flex items-center gap-1.5 h-[28px] pr-2 text-left ${active ? 'bg-hover text-ink' : 'text-ink-2 hover:bg-hover/70 hover:text-ink'}`}
             style={{ paddingLeft: 8 + depth * 12 + 14 }}>
             <FileIcon path={f} className={active ? 'text-brass' : 'text-ink-3'} />
             <span className={`truncate ${ch ? (ch.status === 'A' ? 'text-ok' : 'text-brass-2') : ''}`}>{basename(f)}</span>
             {inContext.has(f) && <span className="w-1.5 h-1.5 rounded-full bg-brass flex-none" title="In the model's context" />}
             <span className="ml-auto flex items-center gap-1.5">
-              <span className="mono text-[10px] text-ink-3 tnum">{calls.get(f)}</span>
-              {ch && <span className={`mono text-[10px] font-semibold ${ch.status === 'A' ? 'text-ok' : 'text-brass'}`}>{ch.status}</span>}
+              <span className="mono text-[11.5px] text-ink-3 tnum">{calls.get(f)}</span>
+              {ch && <span className={`mono text-[11.5px] font-semibold ${ch.status === 'A' ? 'text-ok' : 'text-brass'}`}>{ch.status}</span>}
             </span>
           </button>
         );
@@ -65,7 +65,7 @@ export const Explorer = memo(function Explorer({ files, activePath, changes, inC
   return (
     <div className="h-full flex flex-col">
       <PanelHeader title="Explorer" />
-      <div className="flex-1 overflow-y-auto py-1 text-[12.5px]">
+      <div className="flex-1 overflow-y-auto py-1 text-[14px]">
         {visible.length === 0 ? (
           <p className="px-4 py-6 text-xs text-ink-3 leading-relaxed">No files yet. Describe what to build in the agent panel and the files will appear here as they are written.</p>
         ) : renderDir(tree, 0)}
@@ -108,13 +108,13 @@ export function SearchPanel({ onOpen }) {
         {shown && <p className="mt-1.5 text-2xs text-ink-3 tnum">{shown.results.length}{shown.truncated ? '+' : ''} results in {grouped.length} files</p>}
         {err && <p className="mt-1.5 text-2xs text-danger">{err}</p>}
       </div>
-      <div className="flex-1 overflow-y-auto py-1 text-[12px]">
+      <div className="flex-1 overflow-y-auto py-1 text-[13.5px]">
         {grouped.map(([path, hits]) => (
           <div key={path} className="mb-1">
             <div className="px-3 h-6 flex items-center gap-1.5 text-ink-2"><FileIcon path={path} className="text-ink-3" /><span className="truncate font-medium">{basename(path)}</span><span className="text-ink-4 truncate text-2xs">{path}</span></div>
             {hits.map((h) => (
               <button key={h.line} onClick={() => onOpen(path, h.line)} className="w-full text-left pl-8 pr-3 h-6 flex items-center gap-2 hover:bg-hover">
-                <span className="mono text-[10.5px] text-ink-4 w-8 text-right tnum">{h.line}</span>
+                <span className="mono text-[12px] text-ink-4 w-8 text-right tnum">{h.line}</span>
                 <span className="mono truncate text-ink-3">
                   {h.text.slice(Math.max(0, h.start - 20), h.start)}<mark className="bg-brass-tint text-brass-2 rounded-sm">{h.text.slice(h.start, h.end)}</mark>{h.text.slice(h.end, h.end + 80)}
                 </span>
@@ -141,15 +141,15 @@ export const ChangesPanel = memo(function ChangesPanel({ changes, calls, onOpenD
           <span className="text-ok">+{totals.a}</span><span className="text-danger">−{totals.r}</span>
         </div>
       )}
-      <div className="flex-1 overflow-y-auto py-1 text-[12.5px]">
+      <div className="flex-1 overflow-y-auto py-1 text-[14px]">
         {list.length === 0 ? (
           <p className="px-4 py-6 text-xs text-ink-3 leading-relaxed">Every file the agent creates or edits in this session shows up here with its line counts. Click one to see exactly what changed.</p>
         ) : list.map(([path, c]) => (
           <button key={path} onClick={() => onOpenDiff(path)} className="w-full flex items-center gap-2 px-3 h-7 hover:bg-hover text-left" title={path}>
-            <span className={`mono text-[10px] font-semibold w-3 ${c.status === 'A' ? 'text-ok' : c.status === 'D' ? 'text-danger' : 'text-brass'}`}>{c.status}</span>
+            <span className={`mono text-[11.5px] font-semibold w-3 ${c.status === 'A' ? 'text-ok' : c.status === 'D' ? 'text-danger' : 'text-brass'}`}>{c.status}</span>
             <span className="truncate text-ink-2">{basename(path)}</span>
-            <span className="mono text-[10px] text-ink-3 tnum">{calls.get(path)}</span>
-            <span className="ml-auto mono text-[10.5px] tnum"><span className="text-ok">+{c.added}</span> <span className="text-danger">−{c.removed}</span></span>
+            <span className="mono text-[11.5px] text-ink-3 tnum">{calls.get(path)}</span>
+            <span className="ml-auto mono text-[12px] tnum"><span className="text-ok">+{c.added}</span> <span className="text-danger">−{c.removed}</span></span>
           </button>
         ))}
       </div>
@@ -194,9 +194,9 @@ export const PlanPanel = memo(function PlanPanel({ steps, planText, status, call
                 <li key={s.step_number} className="group flex items-start gap-2.5 px-3 py-1.5 hover:bg-hover">
                   <span className="mt-0.5"><StepMark status={s.status} /></span>
                   <button className="flex-1 min-w-0 text-left" onClick={() => s.file_path && onOpen(s.file_path)}>
-                    <div className={`flex items-center gap-2 text-[12.5px] ${s.status === 'skipped' ? 'line-through text-ink-4' : 'text-ink'}`}>
+                    <div className={`flex items-center gap-2 text-[14px] ${s.status === 'skipped' ? 'line-through text-ink-4' : 'text-ink'}`}>
                       <span className="truncate">{s.file_path || s.title}</span>
-                      <span className="mono text-[10px] text-ink-3 tnum">{s.file_path ? calls.get(s.file_path) : ''}</span>
+                      <span className="mono text-[11.5px] text-ink-3 tnum">{s.file_path ? calls.get(s.file_path) : ''}</span>
                     </div>
                     {s.description && s.description !== s.file_path && <div className="text-2xs text-ink-3 leading-snug line-clamp-2">{s.description}</div>}
                   </button>
@@ -231,7 +231,7 @@ export function BrainSide({ graph, onOpenGraph, onOpen }) {
     <div className="h-full flex flex-col">
       <PanelHeader title="Project Brain" />
       <div className="p-3 border-b border-line space-y-2.5">
-        <p className="text-[12.5px] text-ink-2 tnum">
+        <p className="text-[14px] text-ink-2 tnum">
           {graph ? (
             <>
               <span className="text-ink font-medium">{graph.stats?.files ?? 0}</span> files · <span className="text-ink font-medium">{graph.stats?.symbols ?? 0}</span> classes and functions · <span className="text-ink font-medium">{graph.stats?.imports ?? 0}</span> imports between files
@@ -245,10 +245,10 @@ export function BrainSide({ graph, onOpenGraph, onOpen }) {
         <button className="btn w-full" onClick={onOpenGraph}><Network size={13} /> Open graph</button>
         <input className="field h-8 py-0 text-sm" placeholder="Find a class or function" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
-      <div className="flex-1 overflow-y-auto py-1 text-[12px]">
+      <div className="flex-1 overflow-y-auto py-1 text-[13.5px]">
         {symbols.map((s) => (
           <button key={`${s.path}:${s.name}`} onClick={() => onOpen(s.path)} className="w-full text-left flex items-center gap-2 px-3 h-6 hover:bg-hover">
-            <span className={`mono text-[10px] w-9 ${s.kind === 'class' ? 'text-info' : 'text-brass'}`}>{s.kind === 'class' ? 'class' : 'def'}</span>
+            <span className={`mono text-[11.5px] w-9 ${s.kind === 'class' ? 'text-info' : 'text-brass'}`}>{s.kind === 'class' ? 'class' : 'def'}</span>
             <span className="mono truncate text-ink-2">{s.name}</span>
             <span className="ml-auto text-2xs text-ink-4 truncate">{basename(s.path)}</span>
           </button>

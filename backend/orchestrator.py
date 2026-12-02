@@ -134,11 +134,12 @@ class Orchestrator:
         # Initialize LLM
         self.llm = LLMClient()
 
-        # Health check
+        # Health check: the chosen model must be usable before a project starts
         health = await self.llm.health_check()
         if not health["ollama_running"]:
-            await self.ws.send_error(health["error"] or "Cannot connect to Ollama")
-            return {"success": False, "error": health["error"]}
+            msg = health["error"] or "Cannot connect to the model. Open Settings to connect one."
+            await self.ws.send_error(msg)
+            return {"success": False, "error": msg}
 
         if not health["model_available"]:
             await self.ws.send_status("warning", health["error"] or f"Model {config.OLLAMA_MODEL} not found")
@@ -837,7 +838,7 @@ class Orchestrator:
             await self.ws.send_plan_update(self._plan_data())
         else:
             step.status = StepStatus.COMPLETED
-        await self.ws.send_step_update(step.step_number, "completed", f"✓ {rel}")
+        await self.ws.send_step_update(step.step_number, "completed", f"Written: {rel}")
         self.state.completed_steps.add(step.step_number)
         self.state.save(self.workspace_dir / "project_state.json")
 
@@ -950,7 +951,7 @@ class Orchestrator:
                         exists = (self.workspace_dir / s.file_path).exists()
                         s.status = StepStatus.COMPLETED if exists else StepStatus.SKIPPED
                         await self.ws.send_step_update(s.step_number, s.status.value,
-                                                       f"✓ {s.file_path}" if exists else f"Not needed: {s.file_path}")
+                                                       f"Written: {s.file_path}" if exists else f"Not needed: {s.file_path}")
                 self.state.chat_history.append({"role": "assistant", "content": res.summary or
                                                 f"Changed {len(res.files_changed)} file(s)."})
                 if res.stopped_reason == "cancelled":
@@ -1164,7 +1165,7 @@ class Orchestrator:
         self.state.completed_steps.add(step.step_number)
         self.state.save(self.workspace_dir / "project_state.json")
         CheckpointManager.save(self.workspace_dir, self.state.current_epic_id, step.step_number, "completed")
-        await self.ws.send_step_update(step.step_number, "completed", f"✓ {step.title}")
+        await self.ws.send_step_update(step.step_number, "completed", f"Done: {step.title}")
 
         return {"success": True}
 
@@ -1196,7 +1197,7 @@ class Orchestrator:
             )
 
             if qa_result.success:
-                await self.ws.send_status("tested", "✓ QA Agent: Application passed testing!")
+                await self.ws.send_status("tested", "QA Agent: the application passed testing.")
                 return
 
             # Test failed — report and fix
@@ -1677,6 +1678,16 @@ USER REQUEST:
         return {"success": True}
 
     # ── File Operations ───────────────────────────────────────────────
+
+    def reload_llm(self) -> None:
+        """Switch every component to the model the user just chose in Settings (no restart)."""
+        self.llm = LLMClient()
+        for component in list(vars(self).values()):
+            if component is not self and hasattr(component, "llm"):
+                try:
+                    component.llm = self.llm
+                except Exception:
+                    pass
 
     def get_file_content(self, file_path: str) -> Optional[str]:
         """Read a file from the workspace."""

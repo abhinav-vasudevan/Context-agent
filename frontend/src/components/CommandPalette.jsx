@@ -46,7 +46,7 @@ export function CommandPalette({ open, onClose, files = [], commands = [], onOpe
         <div className="flex items-center gap-2.5 px-3.5 h-11 border-b border-line">
           <Search size={15} className="text-ink-3" />
           <input autoFocus value={q} onChange={(e) => { setQ(e.target.value); setSel(0); }} placeholder={initialMode === 'files' ? 'Go to file…' : 'Type a command or a file name…'}
-            className="flex-1 bg-transparent outline-none text-[14px]"
+            className="flex-1 bg-transparent outline-none text-[15.5px]"
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') { e.preventDefault(); setSel((s) => Math.min(items.length - 1, s + 1)); }
               else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((s) => Math.max(0, s - 1)); }
@@ -63,7 +63,7 @@ export function CommandPalette({ open, onClose, files = [], commands = [], onOpe
               <button key={`${it.type}:${it.id}`} data-idx={i} onMouseMove={() => setSel(i)} onClick={() => run(it)}
                 className={`w-full flex items-center gap-3 px-3.5 h-9 text-left ${i === sel ? 'bg-hover' : ''}`}>
                 {Icon && <Icon size={14} className={i === sel ? 'text-brass' : 'text-ink-3'} />}
-                <span className="text-[13px] text-ink truncate">{it.label}</span>
+                <span className="text-[14.5px] text-ink truncate">{it.label}</span>
                 {it.detail && <span className="text-2xs text-ink-4 truncate">{it.detail}</span>}
                 <span className="ml-auto flex items-center gap-1.5">
                   {it.keys && <span className="text-2xs text-ink-4">{it.keys}</span>}

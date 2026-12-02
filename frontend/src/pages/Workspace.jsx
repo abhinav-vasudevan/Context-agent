@@ -181,14 +181,14 @@ function Overview({ project, status, steps, files, changes, context, checks, onO
   const changed = Object.keys(changes).length;
   return (
     <div className="h-full overflow-y-auto">
-      <div className="max-w-[760px] mx-auto px-5 sm:px-10 pt-8 pb-16 sm:py-12">
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-ink">{project?.project_name || 'Workspace'}</h1>
+      <div className="px-5 sm:px-10 xl:px-14 pt-8 pb-16 sm:py-12">
+        <h1 className="text-[32px] font-semibold tracking-[-0.02em] text-ink">{project?.project_name || 'Workspace'}</h1>
         <p className="mt-1 text-sm text-ink-3 truncate" title={project?.workspace_path}>
           {project?.project_mode === 'ingest' ? 'Existing codebase' : project?.project_mode === 'docs' ? 'Documents workspace' : 'New project'} · {statusLabel(status)}
           {project?.workspace_path ? <span className="mono text-ink-4"> · {project.workspace_path}</span> : null}
         </p>
         {project?.original_prompt && (
-          <blockquote className="mt-6 rounded-xl border border-line bg-panel px-4 py-3 text-[13px] text-ink-2 leading-relaxed"><div className="whitespace-pre-wrap line-clamp-6">{project.original_prompt}</div></blockquote>
+          <blockquote className="mt-6 rounded-xl border border-line bg-panel px-4 py-3 text-[14.5px] text-ink-2 leading-relaxed"><div className="whitespace-pre-wrap line-clamp-6">{project.original_prompt}</div></blockquote>
         )}
         <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 text-sm">
           <div><dt className="text-2xs text-ink-3">Plan</dt><dd className="mt-0.5 text-ink tnum">{steps.length ? `${done} of ${steps.length} files written` : 'Not planned yet'}</dd></div>
@@ -202,12 +202,12 @@ function Overview({ project, status, steps, files, changes, context, checks, onO
         </div>
         {files.length > 0 && (
           <div className="mt-10">
-            <h2 className="text-[13px] font-semibold text-ink mb-2">Files</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+            <h2 className="text-[14.5px] font-semibold text-ink mb-2">Files</h2>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-x-8">
               {files.slice(0, 16).map((f) => (
-                <button key={f} onClick={() => onOpen(f)} className="flex items-center gap-2 h-7 text-left text-[12.5px] text-ink-2 hover:text-ink">
+                <button key={f} onClick={() => onOpen(f)} className="flex items-center gap-2 h-7 text-left text-[14px] text-ink-2 hover:text-ink">
                   <FileCode2 size={13} className="text-ink-3" /><span className="truncate">{f}</span>
-                  {changes[f] && <span className={`mono text-[10px] ${changes[f].status === 'A' ? 'text-ok' : 'text-brass'}`}>{changes[f].status}</span>}
+                  {changes[f] && <span className={`mono text-[11.5px] ${changes[f].status === 'A' ? 'text-ok' : 'text-brass'}`}>{changes[f].status}</span>}
                 </button>
               ))}
             </div>

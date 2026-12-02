@@ -1,33 +1,29 @@
 /** @type {import('tailwindcss').Config} */
-// Card Catalog palette. Hex values (not CSS variables) so Tailwind can apply
-// opacity modifiers like `bg-brass/80`; src/index.css mirrors them as
-// CSS variables for hand-written CSS. Keep the two in sync.
+// Card Catalog palette as "R G B" channel variables (src/index.css) so the
+// light and dark themes swap at runtime and opacity modifiers still work.
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        rail: "#0f0c0a",
-        bg: "#15110e",
-        panel: "#1b1612",
-        raised: "#231c16",
-        hover: "#2a221b",
-        line: "#2f261e",
-        "line-2": "#3e3228",
-        ink: { DEFAULT: "#ece3d0", 2: "#bcae95", 3: "#8b7c6b", 4: "#6a5d50" },
-        brass: { DEFAULT: "#c49a52", 2: "#d8b06a", ink: "#1a140d", tint: "rgba(196,154,82,0.14)" },
-        danger: { DEFAULT: "#d9544a", tint: "rgba(217,84,74,0.13)" },
-        ok: { DEFAULT: "#84b072", tint: "rgba(132,176,114,0.13)" },
-        warn: "#dcaa46",
-        info: "#86a6d8",
-        card: { DEFAULT: "#ede4cf", ink: "#2a231b", rule: "#c8372d" },
-        call: "#36598f",
+        rail: { DEFAULT: "rgb(var(--c-rail) / <alpha-value>)", ink: "rgb(var(--c-rail-ink) / <alpha-value>)", "ink-2": "rgb(var(--c-rail-ink-2) / <alpha-value>)", accent: "rgb(var(--c-rail-accent) / <alpha-value>)" },
+        titlebar: "rgb(var(--c-titlebar) / <alpha-value>)",
+        bg: "rgb(var(--c-bg) / <alpha-value>)", panel: "rgb(var(--c-panel) / <alpha-value>)", raised: "rgb(var(--c-raised) / <alpha-value>)", hover: "rgb(var(--c-hover) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)", "line-2": "rgb(var(--c-line-2) / <alpha-value>)",
+        ink: { DEFAULT: "rgb(var(--c-text) / <alpha-value>)", 2: "rgb(var(--c-text-2) / <alpha-value>)", 3: "rgb(var(--c-text-3) / <alpha-value>)", 4: "rgb(var(--c-text-4) / <alpha-value>)" },
+        brass: { DEFAULT: "rgb(var(--c-brass) / <alpha-value>)", 2: "rgb(var(--c-brass-2) / <alpha-value>)", ink: "rgb(var(--c-brass-ink) / <alpha-value>)", tint: "rgb(var(--c-brass) / 0.14)" },
+        danger: { DEFAULT: "rgb(var(--c-red) / <alpha-value>)", tint: "rgb(var(--c-red) / 0.12)", soft: "rgb(var(--c-red-soft) / <alpha-value>)" },
+        ok: { DEFAULT: "rgb(var(--c-green) / <alpha-value>)", tint: "rgb(var(--c-green) / 0.12)" },
+        warn: "rgb(var(--c-amber) / <alpha-value>)",
+        info: { DEFAULT: "rgb(var(--c-blue) / <alpha-value>)", tint: "rgb(var(--c-blue) / 0.12)" },
+        card: { DEFAULT: "rgb(var(--c-card) / <alpha-value>)", ink: "rgb(var(--c-card-ink) / <alpha-value>)", soft: "rgb(var(--c-card-soft) / <alpha-value>)", rule: "rgb(var(--c-card-rule) / <alpha-value>)" },
+        call: "rgb(var(--c-call) / <alpha-value>)",
       },
       fontFamily: {
         sans: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["Red Hat Mono", "ui-monospace", "monospace"],
       },
-      fontSize: { "2xs": ["10.5px", "14px"], xs: ["11.5px", "16px"], sm: ["12.5px", "18px"], base: ["13px", "20px"] },
+      fontSize: { "2xs": ["12px", "16px"], xs: ["13px", "18px"], sm: ["14px", "20px"], base: ["14.5px", "22px"] },
     },
   },
   plugins: [],

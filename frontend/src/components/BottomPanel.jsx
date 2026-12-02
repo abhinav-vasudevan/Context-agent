@@ -14,10 +14,10 @@ export const BottomPanel = memo(function BottomPanel({ tab, onTab, onClose, term
   const problemCount = lastChecks ? lastChecks.problems.length : 0;
   return (
     <section className="h-full flex flex-col bg-panel min-h-0" aria-label="Panel">
-      <div className="h-8 flex-none flex items-center px-2 border-b border-line">
+      <div className="h-10 flex-none flex items-center px-2 border-b border-line">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => onTab(id)}
-            className={`relative h-8 px-2.5 flex items-center gap-1.5 text-xs ${tab === id ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}>
+            className={`relative h-10 px-3 flex items-center gap-2 text-sm ${tab === id ? 'text-ink' : 'text-ink-3 hover:text-ink-2'}`}>
             <Icon size={13} />
             {label}
             {id === 'checks' && lastChecks && (
@@ -52,11 +52,11 @@ function Terminal({ store, inputReq, onInput }) {
   return (
     <div className="h-full flex flex-col">
       <div ref={ref} onScroll={(e) => { const el = e.currentTarget; stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40; }}
-        className="flex-1 overflow-auto px-3 py-2 mono text-[12px] leading-[18px] bg-bg">
+        className="flex-1 overflow-auto px-3 py-2 mono text-[13.5px] leading-[18px] bg-bg">
         {chunks.length === 0 ? (
           <span className="text-ink-4 font-sans text-xs">Output from installs, the program and automatic checks appears here.</span>
         ) : chunks.map((c, i) => (
-          <pre key={i} className={`whitespace-pre-wrap break-words m-0 ${c.kind === 'err' ? 'text-[#e3a49d]' : c.kind === 'in' ? 'text-brass-2' : 'text-ink-2'}`}>{c.text}</pre>
+          <pre key={i} className={`whitespace-pre-wrap break-words m-0 ${c.kind === 'err' ? 'text-danger-soft' : c.kind === 'in' ? 'text-brass-2' : 'text-ink-2'}`}>{c.text}</pre>
         ))}
       </div>
       {inputReq && (
@@ -95,8 +95,8 @@ function Checks({ checks, onOpenProblem }) {
             return (
               <button key={i} disabled={!pr.path} onClick={() => onOpenProblem(pr.path, pr.line)}
                 className="w-full text-left flex gap-3 px-2 py-1 rounded hover:bg-hover disabled:hover:bg-transparent">
-                <span className="mono text-[11.5px] text-info whitespace-nowrap">{pr.path ? `${pr.path}:${pr.line}` : 'run'}</span>
-                <span className="mono text-[11.5px] text-ink-2 whitespace-pre-wrap break-words">{pr.msg}</span>
+                <span className="mono text-[13px] text-info whitespace-nowrap">{pr.path ? `${pr.path}:${pr.line}` : 'run'}</span>
+                <span className="mono text-[13px] text-ink-2 whitespace-pre-wrap break-words">{pr.msg}</span>
               </button>
             );
           })}
