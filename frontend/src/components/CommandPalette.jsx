@@ -40,8 +40,8 @@ export function CommandPalette({ open, onClose, files = [], commands = [], onOpe
     else it.run();
   };
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-black/45" onMouseDown={onClose}>
-      <div className="w-[600px] max-w-[92vw] rounded-xl border border-line-2 bg-panel shadow-[0_24px_60px_-12px_rgba(0,0,0,.7)] overflow-hidden anim-in" onMouseDown={(e) => e.stopPropagation()}
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-[rgb(10_11_15/.42)]" onMouseDown={onClose}>
+      <div className="w-[600px] max-w-[92vw] rounded-[6px] border border-line-2 bg-panel shadow-[var(--shadow-lift)] overflow-hidden anim-in" onMouseDown={(e) => e.stopPropagation()}
         role="dialog" aria-label="Command palette">
         <div className="flex items-center gap-2.5 px-3.5 h-11 border-b border-line">
           <Search size={15} className="text-ink-3" />

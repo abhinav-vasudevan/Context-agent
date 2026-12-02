@@ -48,7 +48,7 @@ export function makeCallNumbers(steps = [], files = []) {
         if (!extra.has(path)) extra.set(path, order.length + extra.size + 1);
         n = extra.get(path);
       }
-      return `C-${String(n).padStart(3, '0')}`;
+      return `A-${String(n).padStart(2, '0')}`;
     },
   };
 }

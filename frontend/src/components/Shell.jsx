@@ -4,15 +4,24 @@ import { setTheme, useTheme } from '../lib/theme';
 import { fmtTokens } from '../lib/util';
 import { statusLabel } from '../lib/status';
 
-/** The product mark: a ruled index card in front of a drawer card. */
+/** The product mark: a plan sheet with a dashed selection window over one corner. */
 export function Logo({ size = 22 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="9" y="5" width="17" height="12" rx="1.5" fill="#e0ad4f" transform="rotate(6 17.5 11)" />
-      <rect x="6" y="9" width="20" height="16" rx="1.5" fill="#ede4cf" />
-      <rect x="6" y="9" width="20" height="2.4" fill="#c8372d" />
-      <path d="M9 15.5h11M9 18.5h14M9 21.5h8" stroke="#86a6d8" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="3" y="3" width="20" height="20" rx="1.5" fill="rgb(var(--c-bg))" stroke="rgb(var(--c-text))" strokeWidth="1.6" />
+      <path d="M3 13h20M13 3v20" stroke="rgb(var(--c-text))" strokeOpacity=".35" strokeWidth="1" />
+      <rect x="11" y="11" width="18" height="18" rx="1.5" fill="rgb(var(--c-violet) / .14)" stroke="rgb(var(--c-violet))" strokeWidth="1.8" strokeDasharray="3.2 2.2" />
+      <rect x="16" y="16" width="8" height="8" rx="1" fill="#c5f03d" stroke="#111318" strokeWidth="1.2" />
     </svg>
+  );
+}
+
+export function Wordmark({ size = 26, className = '' }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <Logo size={size} />
+      <span className="font-wide text-[17px] font-semibold tracking-[-0.02em] leading-none text-ink">Context Agent</span>
+    </span>
   );
 }
 
@@ -20,8 +29,8 @@ export function StatusPill({ status, busy, detail }) {
   const tone = ['failed', 'error'].includes(status) ? 'text-danger' : status === 'warning' ? 'text-warn'
     : ['completed', 'fixed'].includes(status) ? 'text-ok' : busy ? 'text-brass' : 'text-ink-3';
   return (
-    <span className={`inline-flex items-center gap-1.5 h-6 px-2 rounded-md border border-line-2 bg-panel text-xs ${tone}`}>
-      {busy ? <LoaderCircle size={12} className="animate-spin" /> : <span className="w-1.5 h-1.5 rounded-full bg-current" />}
+    <span className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-[4px] border border-line-2 bg-bg text-xs ${tone}`}>
+      {busy ? <LoaderCircle size={12} className="animate-spin" /> : <span className="swatch" />}
       <span className="text-ink-2 truncate max-w-[240px]">{busy && detail ? detail.replace(/\.\.\.$|…$/, '') : statusLabel(status)}</span>
     </span>
   );
@@ -30,9 +39,9 @@ export function StatusPill({ status, busy, detail }) {
 export const TitleBar = memo(function TitleBar({ crumbs = [], model, status, detail, busy, paused, onPalette, onPause, onResume, onStop, onHome, compact = false, onToggleAgent, agentOpen }) {
   return (
     <header className="h-12 flex-none flex items-center gap-3 px-4 bg-titlebar border-b border-line select-none">
-      <button className="flex items-center gap-2 rounded-md pr-2 hover:bg-hover" onClick={onHome} title="All workspaces">
+      <button className="flex items-center gap-2.5 rounded-[5px] pl-1 pr-2 h-9 hover:bg-ink/5" onClick={onHome} title="All workspaces">
         <Logo />
-        <span className={`font-semibold text-[14.5px] text-ink tracking-[-0.01em] ${compact ? 'hidden sm:inline' : ''}`}>Context Agent</span>
+        <span className={`font-wide font-semibold text-[15px] text-ink tracking-[-0.02em] ${compact ? 'hidden sm:inline' : ''}`}>Context Agent</span>
       </button>
       {crumbs.map((c) => (
         <span key={c} className="flex items-center gap-3 text-ink-3 min-w-0">
@@ -44,7 +53,7 @@ export const TitleBar = memo(function TitleBar({ crumbs = [], model, status, det
         {!onPalette ? null : compact ? (
           <button onClick={onPalette} className="icon-btn ml-auto" aria-label="Search files and commands"><Search size={15} /></button>
         ) : (
-          <button onClick={onPalette} className="w-full max-w-[560px] h-8 flex items-center gap-2 px-3 rounded-lg bg-panel border border-line text-ink-4 hover:border-line-2 hover:text-ink-3 transition-colors">
+          <button onClick={onPalette} className="w-full max-w-[560px] h-8 flex items-center gap-2 px-3 rounded-[5px] bg-paper border border-line text-ink-3 hover:border-line-2 hover:text-ink-2 transition-colors">
             <Search size={13} />
             <span className="text-sm truncate">Search files and commands</span>
             <span className="ml-auto flex items-center gap-1"><kbd className="kbd">Ctrl</kbd><kbd className="kbd">K</kbd></span>
@@ -52,7 +61,7 @@ export const TitleBar = memo(function TitleBar({ crumbs = [], model, status, det
         )}
       </div>
       {model && (
-        <span className="hidden lg:inline-flex items-center h-6 px-2 rounded-md bg-panel border border-line text-xs text-ink-2 mono" title="Model in use">
+        <span className="hidden lg:inline-flex items-center h-7 px-2.5 rounded-[4px] bg-paper border border-line text-xs text-ink-2 mono" title="Model in use">
           {model}
         </span>
       )}
@@ -60,16 +69,16 @@ export const TitleBar = memo(function TitleBar({ crumbs = [], model, status, det
       {(busy || paused) && (
         <div className="flex items-center gap-1">
           {paused ? (
-            <button className="btn h-6 px-2" onClick={onResume} title="Resume"><Play size={12} />{!compact && ' Resume'}</button>
+            <button className="btn h-7 px-2.5" onClick={onResume} title="Resume"><Play size={12} />{!compact && ' Resume'}</button>
           ) : (
-            <button className="btn h-6 px-2" onClick={onPause} title="Pause after the current step"><Pause size={12} />{!compact && ' Pause'}</button>
+            <button className="btn h-7 px-2.5" onClick={onPause} title="Pause after the current step"><Pause size={12} />{!compact && ' Pause'}</button>
           )}
-          <button className="btn btn-danger h-6 px-2" onClick={onStop} title="Stop the run"><Square size={11} />{!compact && ' Stop'}</button>
+          <button className="btn btn-danger h-7 px-2.5" onClick={onStop} title="Stop the run"><Square size={11} />{!compact && ' Stop'}</button>
         </div>
       )}
       <ThemeToggle />
       {onToggleAgent && (
-        <button className={`btn h-7 px-2 ${agentOpen ? 'btn-primary' : ''}`} onClick={onToggleAgent} aria-pressed={agentOpen} title="Agent">
+        <button className={`btn h-8 px-2.5 ${agentOpen ? 'btn-primary' : ''}`} onClick={onToggleAgent} aria-pressed={agentOpen} title="Agent">
           <MessageSquare size={13} /> Agent{busy && <span className="w-1.5 h-1.5 rounded-full bg-current live-dot" />}
         </button>
       )}
@@ -87,22 +96,22 @@ const RAIL = [
 
 export const ActivityRail = memo(function ActivityRail({ active, onSelect, badges = {}, onHome, onSettings }) {
   return (
-    <nav className="w-14 flex-none flex flex-col items-center gap-1.5 py-2.5 bg-rail" aria-label="Views">
+    <nav className="w-14 flex-none flex flex-col items-center gap-1 py-2.5 bg-paper border-r border-line" aria-label="Views">
       {RAIL.map(({ id, icon: Icon, label, key }) => {
         const on = active === id;
         return (
           <button key={id} onClick={() => onSelect(id)} title={key ? `${label} (${key})` : label} aria-pressed={on}
-            className={`relative w-10 h-10 flex items-center justify-center rounded-xl transition-colors ${on ? 'bg-white/15 text-rail-accent' : 'text-rail-ink-2 hover:text-rail-ink hover:bg-white/10'}`}>
+            className={`relative w-10 h-10 flex items-center justify-center rounded-[5px] transition-colors ${on ? 'bg-bg text-violet shadow-[0_1px_0_rgb(17_19_24/.06),0_0_0_1px_rgb(var(--c-line-2))]' : 'text-ink-3 hover:text-ink hover:bg-ink/5'}`}>
             <Icon size={18} strokeWidth={1.75} />
             {badges[id] ? (
-              <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-rail-accent text-rail text-[11px] font-semibold leading-[15px] text-center tnum">{badges[id]}</span>
+              <span className="absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-[3px] bg-violet text-violet-ink text-[10.5px] font-semibold leading-[16px] text-center tnum">{badges[id]}</span>
             ) : null}
           </button>
         );
       })}
       <div className="mt-auto flex flex-col items-center gap-1">
-        <button onClick={onHome} title="All workspaces" className="w-10 h-10 flex items-center justify-center rounded-xl text-rail-ink-2 hover:text-rail-ink hover:bg-white/10"><House size={18} strokeWidth={1.75} /></button>
-        <button onClick={onSettings} title="Settings" className="w-10 h-10 flex items-center justify-center rounded-xl text-rail-ink-2 hover:text-rail-ink hover:bg-white/10"><Settings size={18} strokeWidth={1.75} /></button>
+        <button onClick={onHome} title="All workspaces" className="w-10 h-10 flex items-center justify-center rounded-[5px] text-ink-3 hover:text-ink hover:bg-ink/5"><House size={18} strokeWidth={1.75} /></button>
+        <button onClick={onSettings} title="Settings" className="w-10 h-10 flex items-center justify-center rounded-[5px] text-ink-3 hover:text-ink hover:bg-ink/5"><Settings size={18} strokeWidth={1.75} /></button>
       </div>
     </nav>
   );
@@ -111,19 +120,19 @@ export const ActivityRail = memo(function ActivityRail({ active, onSelect, badge
 export const StatusBar = memo(function StatusBar({ connected, neo4j, context, file, onTogglePanel }) {
   const mode = context?.mode;
   return (
-    <footer className="h-7 flex-none flex items-center gap-5 px-4 bg-rail text-2xs text-rail-ink-2 select-none whitespace-nowrap overflow-hidden">
-      <span className="flex items-center gap-1.5">
-        <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-ok' : 'bg-danger live-dot'}`} />
-        {connected ? 'Connected' : 'Reconnecting…'}
+    <footer className="h-7 flex-none flex items-center gap-5 px-4 bg-paper border-t border-line text-2xs text-ink-3 select-none whitespace-nowrap overflow-hidden">
+      <span className={`flex items-center gap-1.5 ${connected ? 'text-ok' : 'text-danger'}`}>
+        <span className={`swatch ${connected ? '' : 'live-dot'}`} />
+        <span className="text-ink-3">{connected ? 'Connected' : 'Reconnecting…'}</span>
       </span>
       <span className="hidden sm:flex items-center gap-1.5" title="Neo4j knowledge graph">
-        <span className={`w-1.5 h-1.5 rounded-full ${neo4j ? 'bg-ok' : 'bg-rail-ink-2/60'}`} />
+        <span className={`swatch ${neo4j ? 'text-ok' : 'text-ink-4'}`} />
         Brain {neo4j ? 'graph online' : 'AST only'}
       </span>
       {mode && (
         <span className="mono hidden md:inline">{mode === 'full' ? 'Full view' : 'Map + retrieve'} · <span className="tnum">{fmtTokens(context.used_tokens)} / {fmtTokens(context.window)}</span></span>
       )}
-      <button className="hover:text-rail-ink flex items-center gap-1" onClick={onTogglePanel} title="Toggle panel (Ctrl+`)"><Command size={11} /> Panel</button>
+      <button className="hover:text-ink flex items-center gap-1" onClick={onTogglePanel} title="Toggle panel (Ctrl+`)"><Command size={11} /> Panel</button>
       <span className="ml-auto mono truncate">{file || ''}</span>
     </footer>
   );

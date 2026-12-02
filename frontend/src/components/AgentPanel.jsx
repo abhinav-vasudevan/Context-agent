@@ -70,7 +70,7 @@ function ActionRow({ kind, arg, result, live, lines, calls, onOpen, onDiff }) {
   const isFile = kind === 'FILE' || kind === 'EDIT' || kind === 'READ' || kind === 'DELETE';
   const path = result?.path || (isFile ? arg.split(/\s+/)[0] : null);
   return (
-    <div className={`anim-in rounded-lg border ${failed ? 'border-danger/40 bg-danger-tint' : 'border-line bg-raised/60'} px-2.5 py-1.5`}>
+    <div className={`anim-in rounded-[5px] border ${failed ? 'border-danger/40 bg-danger-tint' : 'border-line bg-raised/60'} px-2.5 py-1.5`}>
       <div className="flex items-center gap-2 text-xs">
         {live ? <LoaderCircle size={13} className="animate-spin text-brass flex-none" /> : <Icon size={13} className={`flex-none ${failed ? 'text-danger' : 'text-ink-3'}`} />}
         <span className="text-ink-3">{live ? spec.live : failed ? `Could not ${spec.verb.toLowerCase().replace('wrote', 'write').replace('edited', 'edit').replace('ran', 'run')}` : spec.verb}</span>
@@ -104,7 +104,7 @@ function AgentTurn({ msg, calls, onOpen, onDiff }) {
     <div className="space-y-2">
       {parts.map((p, i) => {
         if (p.type === 'prose') return p.text.trim() ? <Markdown key={i} text={p.text} /> : null;
-        if (p.type === 'done') return p.text ? <div key={i} className="rounded-lg border border-ok/30 bg-ok-tint px-3 py-2"><Markdown text={p.text} /></div> : null;
+        if (p.type === 'done') return p.text ? <div key={i} className="rounded-[5px] border border-ok/30 bg-ok-tint px-3 py-2"><Markdown text={p.text} /></div> : null;
         return <ActionRow key={i} kind={p.kind} arg={p.arg} result={take(p.kind, p.arg)} lines={p.lines} calls={calls} onOpen={onOpen} onDiff={onDiff} />;
       })}
     </div>
@@ -118,7 +118,7 @@ function PlanCard({ msg, steps, status, onApprove, calls, onOpen }) {
   }, [msg.text]);
   const review = status === 'plan_review';
   return (
-    <div className="rounded-xl border border-line-2 bg-panel overflow-hidden anim-in">
+    <div className="rounded-[6px] border border-line-2 bg-panel overflow-hidden anim-in">
       <div className="px-3.5 pt-3 pb-2 flex items-center gap-2">
         <ListChecks size={15} className="text-brass" />
         <h3 className="text-[14.5px] font-semibold text-ink">Plan</h3>
@@ -151,7 +151,7 @@ function PlanCard({ msg, steps, status, onApprove, calls, onOpen }) {
 
 function ChecksNote({ data }) {
   return (
-    <div className={`anim-in rounded-lg border px-3 py-2 text-xs ${data.ok ? 'border-ok/30 bg-ok-tint' : 'border-danger/35 bg-danger-tint'}`}>
+    <div className={`anim-in rounded-[5px] border px-3 py-2 text-xs ${data.ok ? 'border-ok/30 bg-ok-tint' : 'border-danger/35 bg-danger-tint'}`}>
       <div className="flex items-center gap-2">
         {data.ok ? <CircleCheck size={14} className="text-ok" /> : <CircleAlert size={14} className="text-danger" />}
         <span className="font-medium text-ink">Automatic checks · round {data.round}</span>
@@ -234,7 +234,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
             {!docsMode && (
               <div className="mt-4 space-y-1.5">
                 {['A command-line todo app with priorities, due dates and JSON storage', 'Add input validation and tests to the existing code', 'Explain how this codebase is structured'].map((s) => (
-                  <button key={s} className="w-full text-left text-xs text-ink-2 rounded-lg border border-line px-3 py-2 hover:border-line-2 hover:bg-hover" onClick={() => { setDraft(s); composerRef.current?.focus(); }}>{s}</button>
+                  <button key={s} className="w-full text-left text-xs text-ink-2 rounded-[5px] border border-line px-3 py-2 hover:border-line-2 hover:bg-hover" onClick={() => { setDraft(s); composerRef.current?.focus(); }}>{s}</button>
                 ))}
               </div>
             )}
@@ -244,7 +244,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
           if (m.role === 'user') {
             return (
               <div key={m.id} className="flex justify-end anim-in">
-                <div className="max-w-[88%] rounded-xl rounded-br-sm bg-raised border border-line px-3 py-2 text-[14.5px] text-ink whitespace-pre-wrap leading-[1.55]">
+                <div className="max-w-[88%] rounded-[6px] rounded-br-[2px] bg-raised border border-line px-3 py-2 text-[14.5px] text-ink whitespace-pre-wrap leading-[1.55]">
                   {m.text}
                   {m.attachments?.length > 0 && <div className="mt-1.5 flex flex-wrap gap-1">{m.attachments.map((a) => <span key={a} className="text-2xs text-ink-3 inline-flex items-center gap-1"><Paperclip size={10} />{a}</span>)}</div>}
                 </div>
@@ -252,7 +252,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
             );
           }
           if (m.role === 'system') {
-            return <div key={m.id} className="flex gap-2 items-start text-xs text-danger-soft rounded-lg border border-danger/35 bg-danger-tint px-3 py-2 anim-in"><TriangleAlert size={13} className="mt-0.5 flex-none" />{m.text}</div>;
+            return <div key={m.id} className="flex gap-2 items-start text-xs text-danger-soft rounded-[5px] border border-danger/35 bg-danger-tint px-3 py-2 anim-in"><TriangleAlert size={13} className="mt-0.5 flex-none" />{m.text}</div>;
           }
           if (m.role === 'checks') return <ChecksNote key={m.id} data={m.data} />;
           if (m.kind === 'plan') {
@@ -263,7 +263,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
         <StreamingTurn stream={stream} calls={calls} onOpen={actions.openFile} onDiff={actions.openDiff} onGrow={onGrow} />
 
         {permission && (
-          <div className="rounded-xl border border-brass/50 bg-brass-tint px-3.5 py-3 anim-in">
+          <div className="rounded-[6px] border border-brass/50 bg-brass-tint px-3.5 py-3 anim-in">
             <div className="flex items-center gap-2 text-[14.5px] font-medium text-ink"><ShieldCheck size={15} className="text-brass" /> Permission needed</div>
             <p className="mt-1 text-xs text-ink-2">{permission.question}</p>
             <div className="mt-2.5 flex gap-2">
@@ -273,7 +273,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
           </div>
         )}
         {inputReq && (
-          <div className="rounded-xl border border-line-2 bg-raised px-3.5 py-3 anim-in">
+          <div className="rounded-[6px] border border-line-2 bg-raised px-3.5 py-3 anim-in">
             <div className="flex items-center gap-2 text-[14.5px] font-medium text-ink"><SquareTerminal size={15} className="text-brass" /> The program is waiting for input</div>
             <p className="mt-1 text-xs text-ink-3">{inputReq.prompt || 'Type a reply in the Terminal panel.'}</p>
             <button className="mt-2 btn h-7" onClick={actions.cancelInput}>Stop the program</button>
@@ -285,14 +285,14 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
         {files.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-1.5">
             {files.map((f, i) => (
-              <span key={i} className="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-md bg-raised border border-line text-2xs text-ink-2">
+              <span key={i} className="inline-flex items-center gap-1 h-6 pl-2 pr-1 rounded-[4px] bg-raised border border-line text-2xs text-ink-2">
                 <Paperclip size={11} className="text-brass" /><span className="max-w-[140px] truncate">{f.name}</span>
                 <button type="button" className="icon-btn w-5 h-5" onClick={() => setFiles((x) => x.filter((_, j) => j !== i))} aria-label={`Remove ${f.name}`}><X size={11} /></button>
               </span>
             ))}
           </div>
         )}
-        <div className="rounded-xl border border-line-2 bg-bg focus-within:border-brass focus-within:shadow-[0_0_0_3px_var(--brass-tint)] transition-[border-color,box-shadow]">
+        <div className="rounded-[6px] border border-line-2 bg-bg focus-within:border-brass focus-within:shadow-[0_0_0_3px_var(--brass-tint)] transition-[border-color,box-shadow]">
           <textarea ref={composerRef} rows={2} value={draft} onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }}
             placeholder={busy ? 'The agent is working — you can follow up when it finishes' : docsMode ? 'Ask about your documents…' : 'Describe what to build or change…'}
@@ -307,7 +307,7 @@ export function AgentPanel({ state, stream, calls, actions, busy, autoApprove, s
               </label>
             )}
             <span className="flex-1" />
-            <button type="submit" disabled={busy || (!draft.trim() && !files.length)} className="w-7 h-7 rounded-lg bg-brass text-brass-ink flex items-center justify-center disabled:opacity-35 disabled:bg-line-2 disabled:text-ink-3 transition-colors" aria-label="Send" title="Send (Enter) · new line (Shift+Enter)">
+            <button type="submit" disabled={busy || (!draft.trim() && !files.length)} className="w-7 h-7 rounded-[5px] bg-brass text-brass-ink flex items-center justify-center disabled:opacity-35 disabled:bg-line-2 disabled:text-ink-3 transition-colors" aria-label="Send" title="Send (Enter) · new line (Shift+Enter)">
               <ArrowUp size={15} strokeWidth={2.25} />
             </button>
           </div>

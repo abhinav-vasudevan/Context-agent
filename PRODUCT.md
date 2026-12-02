@@ -28,17 +28,17 @@ It works on codebases and specifications far larger than the model's context win
 
 ## Capabilities and Constraints
 
-- Model providers: local Ollama today; Groq and Gemini via config. A bring-your-own-API-key settings screen (provider + key + model) is a confirmed requirement and is being built next.
+- Model providers: Anthropic, OpenAI, Google Gemini, Groq (bring your own API key, entered in the UI and stored only on the user's machine) or a local Ollama model. First-run setup and Settings → Model handle it; no code or config edits.
 - Project Brain: Neo4j graph (optional; degrades gracefully if absent), ChromaDB semantic store, AST indexing with no LLM calls.
 - Knowledge graph visualisation of the Project Brain is a confirmed part of the UI.
 - Terminology in the product: workspace, plan, step, agent, automatic checks, repair round, Project Brain, knowledge graph, ingest.
 - Performance is a hard requirement: the web app must load fast and stay smooth — no laggy elements — even while the agent streams output. Visual ambition must never cost responsiveness.
-- Frontend stack (existing): React 19, Vite, Tailwind CSS 3, lucide-react icons, xterm, react-force-graph.
+- Frontend stack: React 19, Vite, Tailwind CSS 3, lucide-react icons, xterm, react-force-graph, framer-motion, Lenis, three.js via @react-three/fiber (landing scene only, lazy-loaded).
 
 ## Brand Commitments
 
 - Name: Context Agent.
-- Requested bar: production grade and professional, at the level of top developer-tool products; the current UI is explicitly rejected as looking like a school project.
+- Requested bar: production grade, clean and professional, at the level of top developer-tool products, with an ambitious scroll-animated landing story. Earlier looks (a plain dashboard, then the "Card Catalog" dark-oak IDE) were rejected as untidy. The current world is the Drawing Set (DESIGN.md).
 
 ## Evidence on Hand
 

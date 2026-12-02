@@ -3,7 +3,7 @@ import Home from './pages/Home';
 import Workspace from './pages/Workspace';
 import Settings from './pages/Settings';
 import ModelSetup from './components/ModelSetup';
-import { Logo, ThemeToggle } from './components/Shell';
+import { ThemeToggle, Wordmark } from './components/Shell';
 import { api } from './services/api';
 
 /**
@@ -50,21 +50,20 @@ export default function App() {
   // First run: a customer connects a model before anything else (can be skipped).
   if (providers && !providers.ready && !skipSetup && screen !== 'settings') {
     return (
-      <div className="h-full overflow-y-auto bg-bg">
-        <header className="bg-rail px-4 sm:px-8 xl:px-14 pt-8 pb-10">
-          <div className="flex items-center gap-3">
-            <Logo size={30} />
-            <span className="text-[20px] font-semibold text-rail-ink">Context Agent</span>
-            <span className="ml-auto"><ThemeToggle className="w-10 h-10 grid place-items-center rounded-xl text-rail-ink hover:bg-white/15" /></span>
-          </div>
-          <h1 className="mt-8 text-[40px] leading-[1.1] font-semibold tracking-[-0.03em] text-rail-ink">Connect a model to get started</h1>
-          <p className="mt-3 text-[17px] text-rail-ink-2 max-w-[70ch] leading-relaxed">
-            Context Agent needs an AI model to plan and write code. Use your own API key from Anthropic, OpenAI, Google or Groq, or run a model on this computer with Ollama. You can change this any time in Settings.
-          </p>
+      <div className="h-full overflow-y-auto bg-paper drafting-grid">
+        <header className="mx-auto max-w-[1440px] h-16 px-4 sm:px-8 flex items-center">
+          <Wordmark />
+          <span className="ml-auto"><ThemeToggle /></span>
         </header>
-        <main className="px-4 sm:px-8 xl:px-14 py-10">
-          <ModelSetup settings={providers} onSaved={onProvidersChange} />
-          <button className="btn btn-ghost h-10 mt-8 text-[15px]" onClick={() => { try { sessionStorage.setItem('ca.skipSetup', '1'); } catch { /* ignore */ } setSkipSetup(true); }}>
+        <main className="mx-auto max-w-[1440px] px-4 sm:px-8 pt-10 sm:pt-16 pb-20">
+          <h1 className="font-display text-[clamp(2.4rem,4.4vw,4.2rem)] leading-[0.98] text-ink max-w-[16ch]">Connect a model to get started.</h1>
+          <p className="mt-6 text-[clamp(1rem,1.2vw,1.12rem)] text-ink-2 max-w-[62ch] leading-relaxed">
+            Context Agent needs an AI model to plan and write code. Use your own API key from Anthropic, OpenAI, Google or Groq, or run a model on this computer with Ollama. You can change it any time in Settings.
+          </p>
+          <div className="mt-10">
+            <ModelSetup settings={providers} onSaved={onProvidersChange} />
+          </div>
+          <button className="btn btn-ghost h-10 mt-6 -ml-2" onClick={() => { try { sessionStorage.setItem('ca.skipSetup', '1'); } catch { /* ignore */ } setSkipSetup(true); }}>
             Skip for now
           </button>
         </main>
@@ -81,5 +80,5 @@ export default function App() {
   if (screen === 'settings') {
     return <Settings providers={providers} onProvidersChange={onProvidersChange} onBack={() => setScreen(back === 'workspace' && project ? 'workspace' : 'home')} />;
   }
-  return <Home health={health} providers={providers} model={model} onOpen={open} onSettings={() => { setBack('home'); setScreen('settings'); }} />;
+  return <Home health={health} providers={providers} onOpen={open} onSettings={() => { setBack('home'); setScreen('settings'); }} />;
 }

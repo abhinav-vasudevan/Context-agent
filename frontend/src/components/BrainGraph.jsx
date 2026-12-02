@@ -12,8 +12,8 @@ import { themeColor, useTheme } from '../lib/theme';
 // Folders are told apart by card stock and the palette's ruling blue / baize
 // greens; brass is reserved for files in the model's context.
 const FOLDER_COLORS = {
-  dark: ['#f2ead7', '#94b9ef', '#86c78f', '#c3cbc0', '#d9aceb', '#9cc6f2', '#a9d38e'],
-  light: ['#2259d4', '#1f7f45', '#8a3fb0', '#c2410c', '#0f6a96', '#56655e', '#9a5b00'],
+  dark: ['#9b87ff', '#e9e9e3', '#c5f03d', '#ff8a6e', '#9aa0ab', '#86a8ff', '#e0b45a'],
+  light: ['#5b3cf0', '#111318', '#4d7a00', '#de4226', '#6b6f7a', '#2f5bd3', '#8a5a00'],
 };
 
 export default function BrainGraph({ graph, inContext, onOpen, calls }) {
@@ -101,7 +101,7 @@ export default function BrainGraph({ graph, inContext, onOpen, calls }) {
           if (node.id === hover) { ctx.lineWidth = 2 / scale; ctx.strokeStyle = col.live; ctx.stroke(); }
           if (scale > 1.2 || node.id === hover || live) {
             const label = `${calls ? calls.get(node.id) + ' ' : ''}${basename(node.id)}`;
-            ctx.font = `${13 / scale}px "Schibsted Grotesk", sans-serif`;
+            ctx.font = `${13 / scale}px "Archivo Variable", sans-serif`;
             ctx.fillStyle = live ? col.liveLabel : col.label;
             ctx.textAlign = 'center';
             ctx.fillText(label, node.x, node.y + r + 10 / scale);
@@ -113,14 +113,14 @@ export default function BrainGraph({ graph, inContext, onOpen, calls }) {
           ctx.fillStyle = color; ctx.beginPath(); ctx.arc(node.x, node.y, r, 0, 2 * Math.PI); ctx.fill();
         }}
       />
-      <div className="absolute top-3 left-3 rounded-lg border border-line bg-panel/95 px-3 py-2 text-2xs text-ink-3 space-y-1 pointer-events-none">
+      <div className="absolute top-3 left-3 rounded-[5px] border border-line bg-panel/95 px-3 py-2 text-2xs text-ink-3 space-y-1 pointer-events-none">
         <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-brass" /> In the model's context</div>
         {data.folders.slice(0, 6).map(([f, c]) => (
           <div key={f} className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full" style={{ background: c }} /> {f === '·' ? 'project root' : f}</div>
         ))}
       </div>
       {hover && (
-        <div className="absolute bottom-3 left-3 rounded-lg border border-line bg-panel px-3 py-2 text-xs">
+        <div className="absolute bottom-3 left-3 rounded-[5px] border border-line bg-panel px-3 py-2 text-xs">
           <div className="mono text-ink">{hover}</div>
           <div className="text-2xs text-ink-3 tnum">{(neighbours.get(hover) || new Set()).size} connected files · click to open</div>
         </div>

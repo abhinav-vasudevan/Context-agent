@@ -1,29 +1,48 @@
 ---
-version: 1
+version: 2
 slug: "frontend-src-pages-workspace-jsx"
 primary_target: "frontend/src/pages/Workspace.jsx"
-related_targets: ["frontend/src/pages/Dashboard.jsx"]
+related_targets: ["frontend/src/pages/Home.jsx", "frontend/src/pages/Settings.jsx", "frontend/src/App.jsx"]
 ---
 
-# Surface brief: Context Agent web app (workspace IDE + home + settings)
+# Surface brief: Context Agent web app (home story + workspace IDE + settings)
 
-Scope: frontend/src — the whole web app. Mode: Operate.
-Audience/job: developers driving an autonomous coding agent; they describe a task, approve a plan, watch files get written and checked, follow up in chat.
-Constraints: standard IDE layout the user explicitly asked for (files left, code center, agent chat right, terminal bottom); fast load, smooth while streaming; every current feature kept (build/ingest/docs modes, plan approval, pause/resume/retry, permissions, stdin, knowledge graph, model status).
+Scope: frontend/src, the whole web app. Modes: Home is Persuade; Workspace, Settings and first-run setup are Operate.
+Audience/job: developers driving an autonomous coding agent. They connect a model (their own key, or Ollama), describe a task, approve a plan, watch files get written and checked, and follow up in chat.
+Constraints:
+- The standard IDE layout the user asked for: files left, code centre, agent chat right, terminal bottom.
+- Fast load, and smooth while streaming.
+- Every feature kept: build, ingest and docs modes; plan approval; pause, resume and retry; permissions; stdin; the knowledge graph; model status; bring-your-own-key.
 
 ## Direction contract
 
-THESIS: A coding-agent IDE that shows what the model can actually see. It refuses the category default of a grey VS Code clone with one blue accent: the shell is dark oak, and the agent's context is a tray of index cards you can read at a glance.
+THESIS: Context Agent fits a huge project into a small model by showing it only the slice each step needs. The app draws that as an architect's drawing set: the whole plan at small scale, and one exact detail at full scale. It replaces the rejected "Card Catalog" dark-oak world, which the user found untidy, with text and boxes scattered.
 
-OWN-WORLD: Card Catalog. Dark oak shell (#0f0c0a rails, #15110e editor, #1b1612 panels, #2f261e hairlines), warm white text (#ece3d0), brass (#c49a52) for selection, primary actions and the active item, catalog red (#d0473a) only for errors and the card's top rule, ruled-card stock (#ede4cf) used only for index cards. Geist for UI, Geist Mono for code, paths and call numbers. Every file carries a call number (C-001…) in order of first appearance. States are printed marks: hairline ring pending, brass fill active, green check done, struck through skipped.
+OWN-WORLD: Drawing Set.
+- Drafting paper `#f4f4f0` and ink `#111318`, with a hairline drafting grid.
+- Violet `#5b3cf0` is the selection window: what the model sees, the agent, focus and the primary action.
+- Lime `#c5f03d` means written and passing. Redline `#de4226` means problems.
+- Type: Archivo Variable (wide axis for display) and JetBrains Mono.
+- Near-square corners, status as small squares, and white sheets with a low offset shadow.
+- Dark theme is the night sheet. See DESIGN.md.
 
-STORY: The visitor sees which files are open, what the agent is doing right now and to which file, how much of the context window is used and whether the project fits (Full view) or is being retrieved (Map + retrieve); they approve the plan, watch cards get pulled and files change, see the checks pass or get repaired, and follow up in chat.
+STORY:
+- Home: five pinned chapters over a 3D massing model of a codebase. Too big to read → mapped from the AST → the window lifts only the linked files into a full-scale detail → written, run and checked → a small project fits whole.
+- Then: start a project, your workspaces, and the close band.
+- Workspace: the Context Tray shows the same violet window over the files the model has right now.
 
-FIRST VIEWPORT: 40px title bar (workspace breadcrumb, Ctrl+K command field centered, model chip, run status, pause/stop). 48px activity rail left (Explorer, Search, Changes, Plan, Brain; Home, Settings at bottom). 260px side panel (file tree with call numbers, in-context dots, A/M badges). Center: Context Tray strip (token meter, mode badge, index cards) above editor tabs and the code view with line numbers, syntax colour and changed-line gutter; resizable bottom panel (Terminal, Checks, Timeline). 380px agent panel right (messages, action rows, inline plan/permission/input cards, composer). 24px status bar. Primary action (Approve & build / Send) sits in the agent panel.
+FIRST VIEWPORT:
+- Home: the display headline "Big projects. Exact context. Working code.", primary "Start a project", secondary "Open a codebase", the model line, the 3D plan on the right, a title block caption and a scale bar.
+- Workspace:
+  - 48px title bar;
+  - 56px rail;
+  - side panel with call numbers (`A-01`…);
+  - Context Tray above the editor tabs;
+  - bottom panel with Terminal, Checks and Timeline;
+  - agent panel on the right;
+  - 28px status bar.
 
-FORM: Card Catalog, position 5 on the ordered grounded list (library card catalog), assigned by the roll; seed: 333ea6157ce3be13. Raises: call numbers in strict sequence (from Factory catalog sleeve); states as printed marks (from centre-rail reference); step bars whose length is real duration (from Labanotation); dense whole-cell workspace grid (from convention catalog). Signature move: the Context Tray.
-
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+REFERENCE: The user's MedAI Control Tower (anatomical-atlas world, pinned 3D scroll story, Lenis). It is a reference for ambition and scroll craft only. Its palette, fonts and motifs are not reused.
 
 ## Unresolved
-- Bring-your-own-key providers (Anthropic, OpenAI) need backend support; Settings shows them as the next update until then.
+- None blocking. The three.js chunk (~240 kB gzip) is lazy-loaded, and the flat SVG shows until it arrives.

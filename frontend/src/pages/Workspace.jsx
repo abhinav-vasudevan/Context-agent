@@ -121,15 +121,15 @@ export default function Workspace({ project, autoPlan, model, onHome, onSettings
             <ContextTray context={state.context} calls={calls} activePath={activePath} onOpen={actions.openFile} open={trayOpen} onToggle={() => setTrayOpen((v) => !v)} busy={busy} />
             <EditorArea state={state} calls={calls} actions={actions} overview={overview} graph={graph} inContext={inContext} />
             {panelOpen && (
-              <div className="h-[30%] min-h-[140px] flex-none border-t border-line shadow-[0_-10px_18px_-10px_rgba(0,0,0,.7)] relative z-10">
+              <div className="h-[30%] min-h-[140px] flex-none border-t border-line relative z-10">
                 <BottomPanel tab={panelTab} onTab={setPanelTab} onClose={() => setPanelOpen(false)} terminal={terminal} inputReq={state.inputReq}
                   onInput={actions.submitInput} checks={state.checks} timeline={state.timeline} onOpenProblem={actions.openFile} onClear={actions.clearTerminal} />
               </div>
             )}
           </main>
-          {drawer && <button className="absolute inset-0 left-12 z-20 bg-black/50" aria-label="Close panel" onClick={() => setDrawer(null)} />}
-          {drawer === 'side' && <div className="absolute left-12 top-0 bottom-0 z-30 w-[min(320px,calc(100vw-48px))] bg-panel border-r border-line shadow-[12px_0_32px_-12px_rgba(0,0,0,.6)] anim-in">{sidePanel}</div>}
-          {drawer === 'agent' && <div className="absolute right-0 top-0 bottom-0 z-30 w-[min(440px,calc(100vw-48px))] border-l border-line shadow-[-12px_0_32px_-12px_rgba(0,0,0,.6)] anim-in">{agentPanel}</div>}
+          {drawer && <button className="absolute inset-0 left-12 z-20 bg-[rgb(10_11_15/.42)]" aria-label="Close panel" onClick={() => setDrawer(null)} />}
+          {drawer === 'side' && <div className="absolute left-12 top-0 bottom-0 z-30 w-[min(320px,calc(100vw-48px))] bg-panel border-r border-line shadow-[var(--shadow-lift)] anim-in">{sidePanel}</div>}
+          {drawer === 'agent' && <div className="absolute right-0 top-0 bottom-0 z-30 w-[min(440px,calc(100vw-48px))] border-l border-line shadow-[var(--shadow-lift)] anim-in">{agentPanel}</div>}
         </div>
         <StatusBar connected={session.connected} neo4j={neo4j} context={state.context} file={activePath} onTogglePanel={() => setPanelOpen((v) => !v)} />
         {palette && <CommandPalette key={palette} open initialMode={palette} onClose={() => setPalette(null)} files={sourceFiles} commands={commands} onOpenFile={actions.openFile} />}
@@ -188,7 +188,7 @@ function Overview({ project, status, steps, files, changes, context, checks, onO
           {project?.workspace_path ? <span className="mono text-ink-4"> · {project.workspace_path}</span> : null}
         </p>
         {project?.original_prompt && (
-          <blockquote className="mt-6 rounded-xl border border-line bg-panel px-4 py-3 text-[14.5px] text-ink-2 leading-relaxed"><div className="whitespace-pre-wrap line-clamp-6">{project.original_prompt}</div></blockquote>
+          <blockquote className="mt-6 rounded-[6px] border border-line bg-panel px-4 py-3 text-[14.5px] text-ink-2 leading-relaxed"><div className="whitespace-pre-wrap line-clamp-6">{project.original_prompt}</div></blockquote>
         )}
         <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-5 text-sm">
           <div><dt className="text-2xs text-ink-3">Plan</dt><dd className="mt-0.5 text-ink tnum">{steps.length ? `${done} of ${steps.length} files written` : 'Not planned yet'}</dd></div>
