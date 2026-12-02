@@ -206,6 +206,72 @@ async def get_architecture_graph():
 
 
 
+@app.get("/api/brain/graph")
+async def get_brain_graph():
+    """File-level Project Brain graph built from the AST: every source file,
+    its classes/functions, and the real imports between files. Deterministic,
+    so it works with or without Neo4j; reports whether Neo4j is connected."""
+    from core.agent.workspace import (list_source_files, read_text, python_imports,
+                                      resolve_local_import)
+    import ast as _ast
+    if not orchestrator.workspace_dir:
+        return {"nodes": [], "links": [], "neo4j": False, "stats": {}}
+    ws = orchestrator.workspace_dir
+    files = list_source_files(ws)
+    nodes, links = [], []
+    symbol_total = 0
+    for rel in files:
+        text = read_text(ws, rel) or ""
+        symbols = []
+        if rel.endswith(".py"):
+            try:
+                tree = _ast.parse(text)
+                for n in tree.body:
+                    if isinstance(n, _ast.ClassDef):
+                        symbols.append({"name": n.name, "kind": "class"})
+                    elif isinstance(n, (_ast.FunctionDef, _ast.AsyncFunctionDef)):
+                        symbols.append({"name": n.name, "kind": "function"})
+            except SyntaxError:
+                pass
+            for mod in python_imports(text):
+                dep = resolve_local_import(mod, rel, files)
+                if dep and dep != rel and not any(l["source"] == rel and l["target"] == dep for l in links):
+                    links.append({"source": rel, "target": dep, "type": "IMPORTS"})
+        symbol_total += len(symbols)
+        nodes.append({"id": rel, "lines": text.count("\n") + 1 if text else 0, "symbols": symbols})
+    neo4j = bool(getattr(orchestrator, "brain", None) and orchestrator.brain.graph.is_available)
+    return {"nodes": nodes, "links": links, "neo4j": neo4j,
+            "stats": {"files": len(nodes), "symbols": symbol_total, "imports": len(links)}}
+
+
+@app.get("/api/search")
+async def search_workspace(q: str, regex: bool = False, limit: int = 200):
+    """Search the workspace's source files (case-insensitive)."""
+    import re as _re
+    from core.agent.workspace import list_source_files, read_text
+    if not orchestrator.workspace_dir or not q.strip():
+        return {"results": [], "truncated": False}
+    try:
+        rx = _re.compile(q if regex else _re.escape(q), _re.IGNORECASE)
+    except _re.error as e:
+        raise HTTPException(status_code=400, detail=f"Invalid regex: {e}")
+    results, truncated = [], False
+    for rel in list_source_files(orchestrator.workspace_dir):
+        text = read_text(orchestrator.workspace_dir, rel)
+        if text is None:
+            continue
+        for n, line in enumerate(text.split("\n"), 1):
+            m = rx.search(line)
+            if m:
+                results.append({"path": rel, "line": n, "text": line[:240], "start": m.start(), "end": m.end()})
+                if len(results) >= limit:
+                    truncated = True
+                    break
+        if truncated:
+            break
+    return {"results": results, "truncated": truncated}
+
+
 @app.post("/api/project/followup")
 async def project_followup(text: str = Form(...), files: List[UploadFile] = File(None)):
     """Trigger a manual fix/followup for the project, with optional files."""

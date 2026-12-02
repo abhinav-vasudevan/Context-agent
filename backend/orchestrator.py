@@ -799,6 +799,8 @@ class Orchestrator:
             on_token=on_token, on_thinking=on_thinking, on_status=on_status, on_llm_done=on_llm_done,
             on_file_changed=on_file_changed, before_checks=before_checks,
             wait_if_paused=self._manual_pause_event.wait, should_stop=lambda: self._cancel_requested,
+            on_context=self.ws.send_context_update, on_action=self.ws.send_agent_action,
+            on_checks=self.ws.send_checks,
         )
         return AgentLoop(self.llm, self.workspace_dir, venv_path, brain=self.brain, callbacks=callbacks,
                          entry_hint=self.state.project_entry_point or "")
@@ -806,6 +808,10 @@ class Orchestrator:
     async def _on_agent_file(self, rel: str):
         """A file was written/edited by the agent: update UI, plan, registry and Brain."""
         full = self.workspace_dir / rel
+        if not full.exists():  # deleted by the agent: the UI refreshes its file list
+            await self.ws.send_file_update(rel, None)
+            self.state.file_registry = [e for e in self.state.file_registry if e.path != rel]
+            return
         try:
             content = full.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -887,6 +893,13 @@ class Orchestrator:
             agent = self._make_agent("planning")
             plan_text, files = await agent.plan(planning_prompt)
 
+        # One entry point for the whole project: drop duplicate main.py/app.py/run.py
+        # entries (keep the shallowest), so the build can't scatter entry points.
+        entry_names = {"main.py", "app.py", "run.py"}
+        entries = sorted((p for p, _ in files if Path(p).name in entry_names), key=lambda p: (p.count("/"), p))
+        if len(entries) > 1:
+            keep = entries[0]
+            files = [(p, d) for p, d in files if Path(p).name not in entry_names or p == keep]
         self.state.architecture_text = plan_text
         self.state.plan_steps = [
             PlanStep(step_number=i + 1, title=Path(path).name, file_path=path, description=desc or path)
@@ -1681,14 +1694,8 @@ USER REQUEST:
         """List all files in the workspace (excluding venv and internal brain)."""
         if not self.workspace_dir:
             return []
-        files = []
-        for path in self.workspace_dir.rglob("*"):
-            if path.is_file():
-                # Ignore hidden directories, virtual environments, and caches
-                if any(ignored in path.parts for ignored in [".git", "__pycache__", ".pytest_cache", ".agent_brain", "venv", "graphify-out", "node_modules", "dist", "build"]):
-                    continue
-                files.append(path.relative_to(self.workspace_dir).as_posix())
-        return sorted(files)
+        # Same rules the agent uses: no venvs, caches, VCS or agent bookkeeping files.
+        return list_source_files(self.workspace_dir)
 
     async def pause_execution(self) -> dict:
         """Manually pause the execution loop."""

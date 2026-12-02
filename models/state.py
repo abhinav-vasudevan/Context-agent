@@ -288,6 +288,8 @@ class ProjectState:
             "user_documents": [doc.to_dict() for doc in self.user_documents],
             "global_master_summary": self.global_master_summary,
             "agent_task": self.agent_task,
+            "original_prompt": self.original_prompt,
+            "architecture_text": self.architecture_text,
         }
 
     # ── Serialization ─────────────────────────────────────────────────

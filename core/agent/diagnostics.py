@@ -108,6 +108,16 @@ async def run_diagnostics(workspace: Path, venv_path: Optional[Path] = None,
     if not py_files:
         return diag
 
+    # 0. one entry point for the whole project
+    entry_names = {"main.py", "app.py", "run.py"}
+    entries = [f for f in py_files if f.rsplit("/", 1)[-1] in entry_names]
+    if len(entries) > 1:
+        diag.checks_run.append("structure")
+        diag.problems.append(
+            f"The project has {len(entries)} entry points ({', '.join(entries)}). Keep exactly one "
+            f"(at the project root): move anything the others still need into it or into normal modules, "
+            f"then remove the extra entry points with ### DELETE.")
+
     # 1. syntax
     diag.checks_run.append("syntax")
     broken = set()

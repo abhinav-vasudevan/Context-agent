@@ -51,6 +51,9 @@ class AgentCallbacks:
     before_checks: Optional[Callable[[], Awaitable[None]]] = None   # e.g. install requirements
     wait_if_paused: Optional[Callable[[], Awaitable[None]]] = None
     should_stop: Optional[Callable[[], bool]] = None
+    on_context: Optional[AsyncFn] = None             # async (dict) — what the model has in view
+    on_action: Optional[AsyncFn] = None              # async (dict) — one executed action
+    on_checks: Optional[AsyncFn] = None              # async (dict) — one round of automatic checks
 
 
 @dataclass
@@ -141,6 +144,8 @@ class AgentLoop:
         result = AgentResult(success=False, mode=snap.mode)
         messages = [{"role": "user", "content": prompts.initial_message(
             task, snap.render(self._map_budget()), plan_text, snap.mode, notes)}]
+        self._reset_view(snap)
+        await self._emit_context(messages)
         changed: List[str] = []
         unchecked = False            # files changed since the last automatic check
         nudges = 0
@@ -154,6 +159,7 @@ class AgentLoop:
                 await self.cb.wait_if_paused()
             if self._conv_tokens(messages) > self.input_budget:
                 messages = self._rebase(task, plan_text, notes, changed, messages)
+                await self._emit_context(messages)
 
             result.steps = step
             await self._status("Writing code..." if step == 1 else f"Working (step {step})...")
@@ -172,8 +178,16 @@ class AgentLoop:
                         changed.append(r.path)
                     if self.cb.on_file_changed:
                         await self.cb.on_file_changed(r.path)
+                self._note_view(action, r)
+                if self.cb.on_action:
+                    await self.cb.on_action({
+                        "step": step, "kind": r.kind, "arg": r.arg, "ok": r.ok,
+                        "message": r.message[:400], "path": r.path,
+                        "lines": len(action.body.splitlines()) if action.kind == "FILE" else None,
+                    })
             if parsed.summary:
                 result.summary = parsed.summary
+            await self._emit_context(messages)
 
             truncated = next((a.arg for a in parsed.actions if a.truncated), None)
             if truncated is None and getattr(self.llm, "last_done_reason", None) == "length" and parsed.writes:
@@ -217,6 +231,12 @@ class AgentLoop:
                 unchecked = False
                 result.diagnostics_history.append(len(diag.problems))
                 result.final_problems = list(diag.problems)
+                if self.cb.on_checks:
+                    await self.cb.on_checks({
+                        "round": len(result.diagnostics_history), "problems": diag.problems[:50],
+                        "checks_run": diag.checks_run, "ok": diag.ok,
+                        "will_repair": bool(diag.problems) and result.repair_rounds < max_repairs,
+                    })
                 if diag.problems and result.repair_rounds < max_repairs:
                     result.repair_rounds += 1
                     await self._status(f"Checks found {len(diag.problems)} problem(s); fixing "
@@ -243,6 +263,42 @@ class AgentLoop:
                  len(changed), result.seconds)
         return result
 
+    # ── Context Tray reporting ───────────────────────────────────────
+    def _reset_view(self, snap) -> None:
+        """Files the model can see: every file in FULL mode, none (until READ) in MAP mode."""
+        self._mode = snap.mode
+        self._in_view = {}
+        if snap.mode == "full":
+            for rel in snap.files:
+                text = snap.contents.get(rel)
+                if text is not None:
+                    self._in_view[rel] = estimate_tokens(text)
+
+    def _note_view(self, action, r) -> None:
+        if not r.ok or not hasattr(self, "_in_view"):
+            return
+        if action.kind in ("FILE", "EDIT") and r.path:
+            text = read_text(self.workspace, r.path)
+            self._in_view[r.path] = estimate_tokens(text or "")
+        elif action.kind == "READ":
+            self._in_view[r.arg] = estimate_tokens(r.message)
+        elif action.kind == "DELETE" and r.path:
+            self._in_view.pop(r.path, None)
+
+    async def _emit_context(self, messages: List[dict]) -> None:
+        if not self.cb.on_context:
+            return
+        try:
+            await self.cb.on_context({
+                "mode": getattr(self, "_mode", "full"),
+                "files": [{"path": p, "tokens": t} for p, t in getattr(self, "_in_view", {}).items()],
+                "used_tokens": self._conv_tokens(messages) + estimate_tokens(prompts.SYSTEM_PROMPT),
+                "input_budget": self.input_budget,
+                "window": self.context_tokens,
+            })
+        except Exception as e:  # UI reporting must never break a run
+            log.debug("context report failed: %s", e)
+
     # ── context management ───────────────────────────────────────────
     def _map_budget(self) -> int:
         return max(1500, int(self.input_budget * 0.45))
@@ -252,6 +308,7 @@ class AgentLoop:
         """Rebuild the conversation from ground truth when it outgrows the window."""
         snap = take_snapshot(self.workspace, self._fit_budget(task, plan_text),
                              estimate_tokens(task) + estimate_tokens(plan_text))
+        self._reset_view(snap)
         progress = ("Progress so far (earlier conversation was compacted): "
                     + (f"files written or changed: {', '.join(changed)}." if changed else "no files written yet."))
         last_user = messages[-1]["content"] if messages and messages[-1]["role"] == "user" else ""

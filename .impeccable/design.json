@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Context Agent",
+  "extensions": {
+    "colorMeta": {
+      "rail":        { "role": "neutral", "displayName": "Rail Oak", "canonical": "#0f0c0a", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "bg":          { "role": "neutral", "displayName": "Editor Oak", "canonical": "oklch(18.1% 0.009 59)", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "panel":       { "role": "neutral", "displayName": "Panel Oak", "canonical": "#1b1612", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "raised":      { "role": "neutral", "displayName": "Raised Oak", "canonical": "#231c16", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "hover":       { "role": "neutral", "displayName": "Hover Oak", "canonical": "#2a221b", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "line":        { "role": "neutral", "displayName": "Hairline", "canonical": "#2f261e", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "line-2":      { "role": "neutral", "displayName": "Strong Hairline", "canonical": "#3e3228", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "ink":         { "role": "neutral", "displayName": "Warm White", "canonical": "oklch(91.8% 0.027 86)", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "ink-2":       { "role": "neutral", "displayName": "Parchment", "canonical": "#bcae95", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "ink-3":       { "role": "neutral", "displayName": "Dust", "canonical": "#8b7c6b", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "ink-4":       { "role": "neutral", "displayName": "Faint Dust", "canonical": "#6a5d50", "tonalRamp": ["#0f0c0a", "#1b1612", "#2a221b", "#3e3228", "#6a5d50", "#8b7c6b", "#bcae95", "#ece3d0"] },
+      "brass":       { "role": "primary", "displayName": "Catalog Brass", "canonical": "oklch(71.1% 0.103 79)", "tonalRamp": ["#130900", "#332000", "#543b09", "#765821", "#9a7738", "#c09750", "#e4be7e", "#fcecd4"] },
+      "brass-2":     { "role": "primary", "displayName": "Polished Brass", "canonical": "#d8b06a", "tonalRamp": ["#130900", "#332000", "#543b09", "#765821", "#9a7738", "#c09750", "#e4be7e", "#fcecd4"] },
+      "brass-ink":   { "role": "primary", "displayName": "Brass Ink", "canonical": "#1a140d", "tonalRamp": ["#130900", "#332000", "#543b09", "#765821", "#9a7738", "#c09750", "#e4be7e", "#fcecd4"] },
+      "brass-tint":  { "role": "primary", "displayName": "Brass Wash", "canonical": "rgba(196, 154, 82, 0.14)" },
+      "danger":      { "role": "secondary", "displayName": "Catalog Red", "canonical": "oklch(62.0% 0.169 27)", "tonalRamp": ["#1e0001", "#4b0003", "#741a16", "#9f332c", "#cc4d44", "#ef7367", "#ffa194", "#ffe0d9"] },
+      "danger-soft": { "role": "secondary", "displayName": "Faded Red Ink", "canonical": "#e3a49d", "tonalRamp": ["#1e0001", "#4b0003", "#741a16", "#9f332c", "#cc4d44", "#ef7367", "#ffa194", "#ffe0d9"] },
+      "danger-tint": { "role": "secondary", "displayName": "Red Wash", "canonical": "rgba(217, 84, 74, 0.13)" },
+      "ok":          { "role": "neutral", "displayName": "Done Green", "canonical": "oklch(71.0% 0.099 137)", "tonalRamp": ["#050e02", "#162a0c", "#2e4823", "#48683b", "#648a55", "#81ad70", "#a9d299", "#e4f4de"] },
+      "ok-tint":     { "role": "neutral", "displayName": "Green Wash", "canonical": "rgba(132, 176, 114, 0.13)" },
+      "warn":        { "role": "neutral", "displayName": "Lamp Amber", "canonical": "oklch(76.6% 0.129 82)", "tonalRamp": ["#140800", "#351f00", "#563a00", "#795703", "#9e7620", "#c49638", "#ecbc60", "#feeccd"] },
+      "info":        { "role": "neutral", "displayName": "Ruling Blue", "canonical": "oklch(72.0% 0.082 259)", "tonalRamp": ["#050b17", "#16243b", "#2e405d", "#485e82", "#637ea8", "#81a0d1", "#a8c6f5", "#e3efff"] },
+      "card":        { "role": "tertiary", "displayName": "Card Stock", "canonical": "oklch(92.0% 0.030 88)", "tonalRamp": ["#0d0b07", "#27241b", "#443f35", "#625d51", "#837d6e", "#a59e8d", "#ccc3b0", "#f1eee7"] },
+      "card-ink":    { "role": "tertiary", "displayName": "Card Ink", "canonical": "#2a231b", "tonalRamp": ["#0d0b07", "#27241b", "#443f35", "#625d51", "#837d6e", "#a59e8d", "#ccc3b0", "#f1eee7"] },
+      "card-rule":   { "role": "tertiary", "displayName": "Card Top Rule", "canonical": "oklch(55.5% 0.184 29)", "tonalRamp": ["#200000", "#4f0000", "#7a0a08", "#a8261e", "#d1473b", "#ee7566", "#ffa395", "#ffdfd6"] },
+      "card-ruling": { "role": "tertiary", "displayName": "Card Ruling", "canonical": "#b7c5dc", "tonalRamp": ["#050b17", "#16243b", "#2e405d", "#485e82", "#637ea8", "#81a0d1", "#a8c6f5", "#e3efff"] },
+      "call":        { "role": "tertiary", "displayName": "Call Number Blue", "canonical": "oklch(46.4% 0.097 259)", "tonalRamp": ["#040b19", "#0b2347", "#223f6d", "#3b5e93", "#5f7eae", "#84a0ca", "#afc6e9", "#e1f0ff"] },
+      "tok-kw":      { "role": "neutral", "displayName": "Syntax Keyword", "canonical": "#d9a35b" },
+      "tok-str":     { "role": "neutral", "displayName": "Syntax String", "canonical": "#a8c07b" },
+      "tok-num":     { "role": "neutral", "displayName": "Syntax Number", "canonical": "#db9273" },
+      "tok-com":     { "role": "neutral", "displayName": "Syntax Comment", "canonical": "#7d6f61" },
+      "tok-fn":      { "role": "neutral", "displayName": "Syntax Function", "canonical": "#ead9b2" },
+      "tok-cls":     { "role": "neutral", "displayName": "Syntax Class", "canonical": "#94b6da" },
+      "tok-dec":     { "role": "neutral", "displayName": "Syntax Decorator", "canonical": "#c9a0d6" },
+      "tok-op":      { "role": "neutral", "displayName": "Syntax Operator", "canonical": "#bcae95" },
+      "tok-builtin": { "role": "neutral", "displayName": "Syntax Builtin", "canonical": "#e0b97e" }
+    },
+    "typographyMeta": {
+      "display":     { "displayName": "Display", "purpose": "The Home page question only." },
+      "headline":    { "displayName": "Headline", "purpose": "Workspace Overview title." },
+      "title":       { "displayName": "Title", "purpose": "Panel and card headings, 13-15px." },
+      "body":        { "displayName": "Body", "purpose": "Base text, agent messages (1.6 line-height), user bubbles." },
+      "body-sm":     { "displayName": "Body small", "purpose": "Tree rows, tabs, buttons, plan rows." },
+      "label":       { "displayName": "Panel label", "purpose": "Uppercase side-panel titles only; never a kicker." },
+      "caption":     { "displayName": "Caption", "purpose": "Hints, counts, status bar, keyboard caps." },
+      "code":        { "displayName": "Code", "purpose": "Code and diff views; terminal at 12px/18px." },
+      "call-number": { "displayName": "Call number", "purpose": "C-001 / W-001 marks, token weights, A/M/D badges." }
+    },
+    "shadows": [
+      { "name": "card-on-desk", "value": "0 1px 0 rgba(0,0,0,.35), 0 6px 14px -8px rgba(0,0,0,.6)", "purpose": "Every index card." },
+      { "name": "palette", "value": "0 24px 60px -12px rgba(0,0,0,.7)", "purpose": "Command palette dialog." },
+      { "name": "drawer-left", "value": "12px 0 32px -12px rgba(0,0,0,.6)", "purpose": "Narrow-screen side panel drawer." },
+      { "name": "drawer-right", "value": "-12px 0 32px -12px rgba(0,0,0,.6)", "purpose": "Narrow-screen agent drawer." },
+      { "name": "panel-lip", "value": "0 -10px 18px -10px rgba(0,0,0,.7)", "purpose": "Bottom panel on narrow screens." },
+      { "name": "focus-glow", "value": "0 0 0 3px rgba(196,154,82,0.14)", "purpose": "Focused fields and the agent composer." }
+    ],
+    "motion": [
+      { "name": "card-pull", "value": "320ms cubic-bezier(.16,1,.3,1); from translateY(-10px) rotate(-1.5deg) opacity 0", "purpose": "The one authored moment: a card entering the Context Tray." },
+      { "name": "fade-up", "value": "180ms cubic-bezier(.16,1,.3,1); from translateY(4px) opacity 0", "purpose": "New messages, action rows, inline cards, drawers, palette." },
+      { "name": "ease-state", "value": "120ms ease", "purpose": "Colour, border and shadow changes on controls." },
+      { "name": "press", "value": "80ms ease, translateY(1px)", "purpose": "Button press." },
+      { "name": "card-lift", "value": "150ms, translateY(-2px)", "purpose": "Index card hover." },
+      { "name": "meter", "value": "500ms ease-out on width", "purpose": "Context meter and plan progress." },
+      { "name": "pulse-dot", "value": "1.4s ease-in-out infinite", "purpose": "Agent-working and reconnecting dots." },
+      { "name": "caret", "value": "1s steps(1) infinite", "purpose": "Brass caret on streaming text." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "workspace-drawers", "value": "1000px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brass drawer pull for the one primary action in a region (Approve and build, Plan it, Allow).",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg>Approve and build</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 6px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 12.5px; white-space: nowrap; border: 1px solid var(--line-2, #3e3228); background: var(--raised, #231c16); color: var(--text, #ece3d0); transition: background-color .12s ease, border-color .12s ease, color .12s ease, transform .08s ease; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; } .ds-btn-primary { background: var(--brass, #c49a52); border-color: var(--brass, #c49a52); color: var(--brass-ink, #1a140d); } .ds-btn-primary:hover { background: var(--brass-2, #d8b06a); border-color: var(--brass-2, #d8b06a); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised oak button for every non-primary action.",
+      "html": "<button class=\"ds-btn2\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>Pause</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 6px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 12.5px; border: 1px solid var(--line-2, #3e3228); background: var(--raised, #231c16); color: var(--text, #ece3d0); transition: background-color .12s ease, border-color .12s ease, transform .08s ease; } .ds-btn2:hover { background: var(--hover, #2a221b); border-color: #4b3d31; } .ds-btn2:active { transform: translateY(1px); } .ds-btn2:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Borderless action for tertiary controls such as Attach a spec or Change.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\"/></svg>Attach a spec</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 6px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 12.5px; border: 1px solid transparent; background: transparent; color: var(--text-2, #bcae95); transition: background-color .12s ease, color .12s ease; } .ds-btn-ghost:hover { background: var(--hover, #2a221b); color: var(--text, #ece3d0); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "description": "Stop the run. Dark red ground, never a bright red fill.",
+      "html": "<button class=\"ds-btn-danger\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/></svg>Stop</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 6px; font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 12.5px; color: #f2b3ad; border: 1px solid #5a2d27; background: #2a1714; transition: background-color .12s ease, border-color .12s ease; } .ds-btn-danger:hover { background: #3a1d19; border-color: #7a3a32; } .ds-btn-danger:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Editor-oak text field; brass border and wash glow on focus.",
+      "html": "<input class=\"ds-field\" placeholder=\"Find a class or function\" />",
+      "css": ".ds-field { width: 260px; background: var(--bg, #15110e); border: 1px solid var(--line-2, #3e3228); border-radius: 8px; padding: 8px 10px; color: var(--text, #ece3d0); font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 12.5px; outline: none; caret-color: var(--brass, #c49a52); transition: border-color .12s ease, box-shadow .12s ease; } .ds-field::placeholder { color: var(--text-4, #6a5d50); } .ds-field:focus, .ds-field:focus-visible { border-color: var(--brass, #c49a52); box-shadow: 0 0 0 3px var(--brass-tint, rgba(196,154,82,0.14)); }"
+    },
+    {
+      "name": "Mode Badge",
+      "kind": "chip",
+      "refersTo": "mode-badge",
+      "description": "Full view or Map + retrieve, shown in the Context Tray strip.",
+      "html": "<span class=\"ds-badge\">Full view</span> <span class=\"ds-badge ds-badge-retrieve\">Map + retrieve</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line-2, #3e3228); color: var(--text-2, #bcae95); font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; line-height: 14px; } .ds-badge-retrieve { border-color: rgba(196,154,82,0.6); color: var(--brass, #c49a52); }"
+    },
+    {
+      "name": "Activity Rail",
+      "kind": "nav",
+      "refersTo": "rail-item",
+      "description": "48px rail-oak column; active view is brass on hover oak, counts are brass badges.",
+      "html": "<nav class=\"ds-rail\"><button class=\"ds-rail-item is-on\" aria-pressed=\"true\" title=\"Explorer\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z\"/><path d=\"M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z\"/><path d=\"M3 5a2 2 0 0 0 2 2h3\"/><path d=\"M3 3v13a2 2 0 0 0 2 2h3\"/></svg></button><button class=\"ds-rail-item\" title=\"Search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></button><button class=\"ds-rail-item\" title=\"Changes\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><circle cx=\"5\" cy=\"6\" r=\"3\"/><circle cx=\"19\" cy=\"18\" r=\"3\"/><path d=\"M12 6h5a2 2 0 0 1 2 2v7\"/><path d=\"M12 18H7a2 2 0 0 1-2-2V9\"/></svg><span class=\"ds-rail-badge\">3</span></button></nav>",
+      "css": ".ds-rail { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; background: var(--rail, #0f0c0a); border-right: 1px solid var(--line, #2f261e); } .ds-rail-item { position: relative; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 8px; border: 0; background: transparent; color: var(--text-3, #8b7c6b); transition: background-color .12s ease, color .12s ease; } .ds-rail-item:hover { color: var(--text, #ece3d0); background: var(--hover, #2a221b); } .ds-rail-item.is-on { color: var(--brass, #c49a52); background: var(--hover, #2a221b); } .ds-rail-item:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; } .ds-rail-badge { position: absolute; top: 4px; right: 4px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 9999px; background: var(--brass, #c49a52); color: var(--brass-ink, #1a140d); font: 600 9.5px/15px 'Schibsted Grotesk', sans-serif; text-align: center; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Context Tray Card",
+      "kind": "card",
+      "refersTo": "tray-card",
+      "description": "Signature: a file in the model's context as a ruled index card with call number and token weight; plays the card pull on arrival.",
+      "html": "<div class=\"ds-tray\"><button class=\"ds-card ds-pull\"><span class=\"ds-card-top\"><span class=\"ds-call\">C-001</span><span class=\"ds-tok\">212</span></span><span class=\"ds-card-name\">tokenizer.py</span><span class=\"ds-card-dir\">src</span></button><button class=\"ds-card is-active\"><span class=\"ds-card-top\"><span class=\"ds-call\">C-002</span><span class=\"ds-tok\">301</span></span><span class=\"ds-card-name\">stats.py</span><span class=\"ds-card-dir\">src</span></button></div>",
+      "css": ".ds-tray { display: flex; gap: 10px; padding: 10px 12px; background: var(--panel, #1b1612); } .ds-card { display: flex; flex-direction: column; text-align: left; width: 150px; padding: 8px 10px 6px; border: 0; border-radius: 3px; color: var(--card-ink, #2a231b); font-family: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif; background-color: var(--card, #ede4cf); background-image: linear-gradient(var(--card-rule, #c8372d), var(--card-rule, #c8372d)), repeating-linear-gradient(to bottom, transparent 0 13px, var(--card-ruling, #b7c5dc) 13px 14px); background-size: 100% 3px, 100% 100%; background-repeat: no-repeat, repeat; background-position: top, 0 18px; box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 6px 14px -8px rgba(0,0,0,.6); transition: transform .15s ease; } .ds-card:hover, .ds-card:focus-visible { transform: translateY(-2px); } .ds-card:focus-visible { outline: 2px solid var(--brass, #c49a52); outline-offset: 2px; } .ds-card.is-active { box-shadow: 0 0 0 2px var(--panel, #1b1612), 0 0 0 4px var(--brass, #c49a52); } .ds-card-top { display: flex; justify-content: space-between; font-family: 'Red Hat Mono', ui-monospace, monospace; font-size: 10px; font-variant-numeric: tabular-nums; } .ds-call { color: var(--call, #36598f); } .ds-tok { color: rgba(42,35,27,.6); } .ds-card-name { margin-top: 4px; font-size: 12px; font-weight: 600; line-height: 1.25; } .ds-card-dir { margin-top: 2px; font-size: 10px; line-height: 1.25; color: rgba(42,35,27,.55); } @keyframes ds-card-pull { from { transform: translateY(-10px) rotate(-1.5deg); opacity: 0; } to { transform: none; opacity: 1; } } .ds-pull { animation: ds-card-pull .32s cubic-bezier(.16,1,.3,1) both; } @media (prefers-reduced-motion: reduce) { .ds-pull { animation: none; } .ds-card { transition: none; } }"
+    },
+    {
+      "name": "Step Marks",
+      "kind": "custom",
+      "description": "Printed state marks: hairline ring pending, brass active, green check done, red failed, struck-through skipped.",
+      "html": "<ol class=\"ds-steps\"><li><span class=\"ds-mk ds-mk-done\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span>src/tokenizer.py</span><span class=\"ds-cn\">C-001</span></li><li><span class=\"ds-mk ds-mk-active\"></span><span>src/stats.py</span><span class=\"ds-cn\">C-002</span></li><li><span class=\"ds-mk ds-mk-pending\"></span><span>src/main.py</span><span class=\"ds-cn\">C-003</span></li><li class=\"is-skipped\"><span class=\"ds-mk ds-mk-pending\"></span><span>docs/notes.md</span><span class=\"ds-cn\">C-004</span></li></ol>",
+      "css": ".ds-steps { list-style: none; margin: 0; padding: 4px 0; background: var(--panel, #1b1612); font-family: 'Red Hat Mono', ui-monospace, monospace; font-size: 12px; color: var(--text, #ece3d0); } .ds-steps li { display: flex; align-items: center; gap: 10px; padding: 4px 14px; } .ds-steps li.is-skipped span:nth-child(2) { text-decoration: line-through; color: var(--text-4, #6a5d50); } .ds-mk { width: 16px; height: 16px; border-radius: 9999px; flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; } .ds-mk-done { background: rgba(132,176,114,.9); color: var(--bg, #15110e); } .ds-mk-active { background: var(--brass, #c49a52); } .ds-mk-pending { border: 1.5px solid var(--line-2, #3e3228); } .ds-cn { font-size: 10px; color: var(--text-3, #8b7c6b); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Card Catalog",
+    "overview": "Context Agent is a library card catalog for a codebase. The shell is dark oak: near-black warm browns stepped in small tonal increments from the rail outward, separated by hairlines rather than boxes. Warm white ink carries the text. Brass is the only working accent: it marks what is selected, what is primary and what is happening now. Everything the model can see is an index card: ruled cream stock with a red top rule, a blue call number and a token weight. The Context Tray, a row of those cards above the editor, is the signature of the product; it answers \"what is the agent looking at\" before any other question.\n\nDensity is IDE density. Body text is 13px, interface rows are 24px, buttons are 28px, and the standard layout (activity rail, side panel, editor, bottom panel, agent panel, status bar) is kept because users asked for it. The world lives in materials and marks, not in rearranged furniture. Card stock is reserved: it appears only where something is a catalogued item (a file in context, a workspace in the drawer), so the cream reads as meaning, never decoration.\n\nMotion is quiet. State changes fade in 120ms; one moment is authored: a card being pulled into the tray drops 10px with a slight tilt and settles. Status is printed, not animated: hairline ring for pending, brass for active, green check for done, struck-through for skipped.",
+    "keyCharacteristics": [
+      "Dark oak shell with tonal layering, hairline separators, no grey.",
+      "Brass as the single working accent; catalog red only for errors and the card's top rule.",
+      "Ruled index-card stock reserved for catalogued items (Context Tray cards, Home workspace cards).",
+      "Call numbers (C-001…) on every file, in Red Hat Mono, derived from workspace state.",
+      "States as printed marks; one authored motion (the card pull)."
+    ],
+    "rules": [
+      { "name": "The One Metal Rule", "body": "Brass is the only accent that means \"selected, primary or now\". A second accent colour for selection or primary actions is never introduced.", "section": "colors" },
+      { "name": "The Red Means Wrong Rule", "body": "Catalog red (danger) appears only when something failed or was removed. The card's top rule is a separate, darker red (card-rule) and is never reused as an error colour, and errors never borrow it.", "section": "colors" },
+      { "name": "The Card Stock Rule", "body": "Cream card stock is used only for catalogued items: a file in the model's context (Context Tray) or a workspace in the drawer (Home). Dialogs, notes, plan cards and panels stay oak.", "section": "colors" },
+      { "name": "The Typewriter Rule", "body": "Anything that is a machine fact (path, call number, token count, line number, model id, command) is set in Red Hat Mono with tabular figures. Sentences are never set in mono.", "section": "typography" },
+      { "name": "The Panel Label Rule", "body": "Uppercase tracked type is reserved for the 11px side-panel title, which is the panel's heading. It is never placed above another heading as a kicker.", "section": "typography" },
+      { "name": "The Flat Oak Rule", "body": "Oak surfaces never carry shadows at rest. Only card stock, dialogs and drawers lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** use brass (#c49a52) as the only selection, primary and active colour, with brass-ink text on brass fills.",
+      "**Do** put a call number in Red Hat Mono with tabular figures next to every file reference, derived from plan order then path order.",
+      "**Do** separate oak regions with 1px hairlines (#2f261e) and step surfaces tonally (rail → bg → panel → raised → hover).",
+      "**Do** show state with printed marks: hairline ring pending, brass active, green check done, struck-through skipped, red disc failed.",
+      "**Do** keep card stock for catalogued items, with the 3px red top rule, 14px blue ruling and 3px corners.",
+      "**Do** reserve the card pull for a card entering the Context Tray; everything else arrives with the 180ms fade-up or not at all.",
+      "**Do** honour prefers-reduced-motion by stopping all animation."
+    ],
+    "donts": [
+      "**Don't** introduce grey neutrals or a blue selection accent; the shell is warm oak and the accent is brass.",
+      "**Don't** use catalog red for anything but failures and removals, or reuse the card's top-rule red as an error colour.",
+      "**Don't** set cream card stock on dialogs, notes, plan cards or panels.",
+      "**Don't** put readable text in ink-4 (#6a5d50); at 2.95:1 it is for placeholders, gutters and separators.",
+      "**Don't** put shadows on oak surfaces at rest.",
+      "**Don't** add a second authored motion moment, a bounce or an animated status where a printed mark will do.",
+      "**Don't** set sentences in mono or machine facts in the sans."
+    ]
+  }
+}

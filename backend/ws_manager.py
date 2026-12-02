@@ -170,6 +170,18 @@ class ConnectionManager:
             },
         })
 
+    async def send_context_update(self, data: dict):
+        """What the model currently has in view (agent loop's Context Tray)."""
+        await self.broadcast({"type": "context_update", "data": data})
+
+    async def send_checks(self, data: dict):
+        """Result of one round of automatic checks (agent loop)."""
+        await self.broadcast({"type": "checks", "data": data})
+
+    async def send_agent_action(self, data: dict):
+        """One action the agent took: wrote/edited/read a file, searched, ran a command."""
+        await self.broadcast({"type": "agent_action", "data": data})
+
     async def send_plan_update(self, plan_steps: list):
         """Broadcast the full plan state."""
         await self.broadcast({

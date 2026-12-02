@@ -354,7 +354,7 @@ WHAT WAS COMPLETED IN PREVIOUS EPICS:
 EXISTING SYSTEM CONTEXT (Do not rebuild these, just use them):
 {ast_context}
 
-Generate the detailed services and modules for this Epic only. Be sure to output modification modules for the PROJECT ENTRY POINT and any existing entry points in the context that need to be updated to integrate these new services with what was completed in previous epics."""
+The project has exactly ONE entry point (the PROJECT ENTRY POINT above). Never plan another main.py, app.py or run script for this Epic; if the Epic needs wiring into the program, plan a modification of that existing entry point. Generate the detailed services and modules for this Epic only. Be sure to output modification modules for the PROJECT ENTRY POINT and any existing entry points in the context that need to be updated to integrate these new services with what was completed in previous epics."""
 
         # Re-use the SERVICES_SYSTEM_PROMPT but wrapped for a single subsystem
         chunks = []

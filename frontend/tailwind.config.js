@@ -1,49 +1,34 @@
 /** @type {import('tailwindcss').Config} */
+// Card Catalog palette. Hex values (not CSS variables) so Tailwind can apply
+// opacity modifiers like `bg-brass/80`; src/index.css mirrors them as
+// CSS variables for hand-written CSS. Keep the two in sync.
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
   theme: {
-      extend: {
-          colors: {
-              nude: {
-                  900: '#fafaf9', // Lightest (background)
-                  850: '#f5f5f4', // Off-white (panels)
-                  800: '#e7e5e4', // Warm Beige (borders)
-                  700: '#d6d3d1', // Light gray/taupe
-                  600: '#a8a29e', // Muted 
-                  500: '#78716c', // Mid-tone
-                  400: '#57534e', // Muted text
-                  300: '#44403c', // Main text
-                  200: '#292524', // Highlighted text
-                  100: '#231f1c', // Very dark 
-                  50: '#1c1917',  // Darkest
-              },
-              primary: '#44403c',
-              accent: {
-                  DEFAULT: '#8b7b6c', // Darker warm accent for light bg
-                  hover: '#736457',
-              }
-          },
-          borderRadius: {
-              "DEFAULT": "0.25rem",
-              "md": "0.375rem",
-              "lg": "0.5rem",
-              "xl": "0.75rem",
-              "2xl": "1rem",
-              "full": "9999px"
-          },
-          fontFamily: {
-              "sans": ["Inter", "system-ui", "sans-serif"],
-              "mono": ["JetBrains Mono", "Fira Code", "monospace"]
-          },
-          boxShadow: {
-              'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.08)',
-              'inner-soft': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.05)'
-          }
+    extend: {
+      colors: {
+        rail: "#0f0c0a",
+        bg: "#15110e",
+        panel: "#1b1612",
+        raised: "#231c16",
+        hover: "#2a221b",
+        line: "#2f261e",
+        "line-2": "#3e3228",
+        ink: { DEFAULT: "#ece3d0", 2: "#bcae95", 3: "#8b7c6b", 4: "#6a5d50" },
+        brass: { DEFAULT: "#c49a52", 2: "#d8b06a", ink: "#1a140d", tint: "rgba(196,154,82,0.14)" },
+        danger: { DEFAULT: "#d9544a", tint: "rgba(217,84,74,0.13)" },
+        ok: { DEFAULT: "#84b072", tint: "rgba(132,176,114,0.13)" },
+        warn: "#dcaa46",
+        info: "#86a6d8",
+        card: { DEFAULT: "#ede4cf", ink: "#2a231b", rule: "#c8372d" },
+        call: "#36598f",
       },
+      fontFamily: {
+        sans: ["Schibsted Grotesk", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["Red Hat Mono", "ui-monospace", "monospace"],
+      },
+      fontSize: { "2xs": ["10.5px", "14px"], xs: ["11.5px", "16px"], sm: ["12.5px", "18px"], base: ["13px", "20px"] },
+    },
   },
   plugins: [],
-}
+};

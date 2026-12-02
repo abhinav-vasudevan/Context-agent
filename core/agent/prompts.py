@@ -25,6 +25,7 @@ Create or overwrite a file. Always write the entire file. Never use placeholders
 >>>>>>> REPLACE
 Change part of an existing file. SEARCH must match the current file exactly and only once. Use EDIT for small changes to large files; otherwise rewrite the file with FILE.
 
+### DELETE: <path>          remove a file the project no longer needs
 ### READ: <path>            (or: ### READ: <path> 200-400)
 ### SEARCH: <regex>         find text in the project
 ### BRAIN: <question>       ask the project knowledge graph which files/symbols are relevant
@@ -35,7 +36,8 @@ Change part of an existing file. SEARCH must match the current file exactly and 
 # How to work
 - Implement EVERYTHING the user asked for. Use the EXACT names the user gives for files, classes, functions, methods, parameters, exceptions, constants and output text.
 - Make all files agree with each other: every import must point to a real module and name, and every call must match the real signature. Check this before you finish.
-- If the user wants a runnable program, include its entry point (usually main.py at the project root) so that `python main.py` works.
+- The project has exactly ONE entry point (usually main.py at the project root) so that `python main.py` works. If an entry point already exists, extend it — never create a second main.py, app.py or run script anywhere else.
+- Keep a clean structure: one module per responsibility, grouped in a package folder when there are more than a few modules; no duplicate modules doing the same job.
 - Keep the code simple and correct. Use only the standard library unless a package is clearly needed; if you use packages, write requirements.txt.
 - Do not create files the task does not need. Prefer editing existing files.
 - Never guess the contents of a file you have not seen: READ or SEARCH first.
@@ -56,7 +58,7 @@ Reply in exactly this format:
 
 Rules:
 - List every file to create or change, nothing else. Use the exact file names the user asks for.
-- Include the entry point (e.g. main.py) if the user wants a runnable program.
+- Exactly ONE entry point for the whole project (e.g. main.py at the root) if the user wants a runnable program. If one already exists, list it as a file to change, never a new one.
 - Include requirements.txt only if third-party packages are needed.
 - Prefer few, cohesive files. Do not add tests, docs or config files unless asked."""
 

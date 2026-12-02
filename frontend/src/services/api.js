@@ -132,8 +132,10 @@ export const api = {
     }),
 
   // Files
-  getFile: (filePath) => request(`/api/file/${filePath}`),
+  getFile: (filePath) => request(`/api/file/${filePath.split('/').map(encodeURIComponent).join('/')}`),
   listFiles: () => request('/api/files'),
+  search: (q) => request(`/api/search?q=${encodeURIComponent(q)}`),
+  brainGraph: () => request('/api/brain/graph'),
 
   // Documents
   ingestDocument: (file, docId) => {

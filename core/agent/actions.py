@@ -49,9 +49,9 @@ from core.agent.workspace import IGNORED_DIRS, AGENT_FILES, list_source_files, r
 
 log = logging.getLogger(__name__)
 
-ACTION_KINDS = ("FILE", "EDIT", "READ", "SEARCH", "BRAIN", "RUN", "DONE")
+ACTION_KINDS = ("FILE", "EDIT", "DELETE", "READ", "SEARCH", "BRAIN", "RUN", "DONE")
 _HEADER = re.compile(
-    r"^[ \t]*(?:#{2,4}|\*\*)[ \t]*(FILE|EDIT|READ|SEARCH|BRAIN|RUN|DONE)\b[ \t]*:?[ \t]*(.*?)[ \t]*(?:\*\*)?[ \t]*$",
+    r"^[ \t]*(?:#{2,4}|\*\*)[ \t]*(FILE|EDIT|DELETE|READ|SEARCH|BRAIN|RUN|DONE)\b[ \t]*:?[ \t]*(.*?)[ \t]*(?:\*\*)?[ \t]*$",
     re.MULTILINE,
 )
 _FENCE = re.compile(r"^[ \t]*(`{3,}|~{3,})")
@@ -88,7 +88,7 @@ class ParsedReply:
 
     @property
     def writes(self) -> List[Action]:
-        return [a for a in self.actions if a.kind in ("FILE", "EDIT")]
+        return [a for a in self.actions if a.kind in ("FILE", "EDIT", "DELETE")]
 
     @property
     def queries(self) -> List[Action]:
@@ -152,10 +152,10 @@ def parse_reply(text: str) -> ParsedReply:
             # its fence was cut off by the output limit.
             is_last = i + 1 == len(headers)
             reply.actions.append(Action("FILE", path, content, truncated=truncated and is_last))
-        elif kind == "EDIT":
+        elif kind in ("EDIT", "DELETE"):
             path = _clean_path(arg)
             if path:
-                reply.actions.append(Action("EDIT", path, body))
+                reply.actions.append(Action(kind, path, body))
         else:
             if kind == "READ":
                 arg = arg.strip("`'\"*")
@@ -284,6 +284,8 @@ class ActionExecutor:
                 return self._write(action)
             if action.kind == "EDIT":
                 return self._edit(action)
+            if action.kind == "DELETE":
+                return self._delete(action)
             if action.kind == "READ":
                 return self._read(action)
             if action.kind == "SEARCH":
@@ -342,6 +344,15 @@ class ActionExecutor:
             source = new
         full.write_text(source, encoding="utf-8")
         return ActionResult("EDIT", a.arg, True, f"Edited {a.arg} ({len(blocks)} change(s)).", path=a.arg)
+
+    def _delete(self, a: Action) -> ActionResult:
+        full, err = self._safe_path(a.arg)
+        if not full:
+            return ActionResult("DELETE", a.arg, False, err)
+        if not full.exists() or not full.is_file():
+            return ActionResult("DELETE", a.arg, False, f"{a.arg} does not exist (only files can be deleted).")
+        full.unlink()
+        return ActionResult("DELETE", a.arg, True, f"Deleted {a.arg}.", path=a.arg)
 
     def _read(self, a: Action) -> ActionResult:
         m = re.match(r"(.+?)(?:\s+(?:lines?\s*)?(\d+)\s*[-:]\s*(\d+))?$", a.arg.strip())

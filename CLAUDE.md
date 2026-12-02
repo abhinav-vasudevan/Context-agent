@@ -88,6 +88,10 @@ npm run lint       # eslint .
 
 The Project Brain is indexed from the **AST, not an LLM**: `ProjectBrain.index_file_ast` writes File/Symbol nodes and real `IMPORTS`/`DEPENDS_ON` edges to Neo4j and a searchable descriptor to ChromaDB whenever a file is written or ingested. The old LLM `SummarizerAgent` was removed.
 
+### Frontend (`frontend/src`)
+
+IDE layout (files left, editor center, agent right, terminal/checks/timeline bottom) in the "Card Catalog" visual world — see `PRODUCT.md`, `.impeccable/surfaces/` and `DESIGN.md`. Three screens chosen in `App.jsx` (Home, Workspace, Settings; no router). `hooks/useWorkspaceSession.js` owns all WebSocket events and session state; streamed tokens and terminal output go through `lib/store.js` (frame-batched external stores) so streaming never re-renders the whole IDE. The Context Tray (`components/ContextTray.jsx`) renders the agent loop's `context_update` events; action rows render `agent_action`; the Checks panel renders `checks` (all three emitted by `AgentLoop` callbacks via `ConnectionManager.send_context_update/send_agent_action/send_checks`). The Brain graph (`components/BrainGraph.jsx`, `react-force-graph-2d`) is lazy-loaded and fed by `/api/brain/graph` (AST imports, works without Neo4j); workspace search is `/api/search`. Fonts are self-hosted in `public/fonts`. On this Windows path (`L&T`) npm `.cmd` shims break — run tools as `node node_modules/vite/bin/vite.js build` and `node node_modules/eslint/bin/eslint.js src`.
+
 ### Layered flow
 
 `frontend/` (React/Vite dashboard) → `backend/server.py` (FastAPI REST + `/ws` WebSocket) → `backend/orchestrator.py` (`Orchestrator` class, the stateful engine) → `core/` (agents, planners, retrieval, verification) → `models/` (dataclass state).
