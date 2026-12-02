@@ -52,7 +52,6 @@ backend/     FastAPI server, websocket, the Orchestrator
 core/agent/  the agent loop: actions, checks, what the model sees
 core/brain/  Project Brain (code map, Neo4j, ChromaDB)
 frontend/    React app (home page, workspace, settings)
-benchmarks/  benchmark tasks and runner
 ```
 
 ## Good to know

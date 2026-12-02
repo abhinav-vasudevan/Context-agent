@@ -2,7 +2,6 @@
 Context Agent — Main Entry Point
 
 Starts the FastAPI backend server.
-For the CLI interface, use: python cli.py
 """
 
 import sys

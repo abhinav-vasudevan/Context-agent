@@ -1,47 +1,45 @@
-# ── Python ────────────────────────────────────────────────────────────
+# Only what is needed to run Context Agent is published.
+# Everything at the top level is ignored unless it is listed here, so new
+# notes, experiments and tool folders stay local without editing this file.
+/*
+!/.gitignore
+!/.env.example
+!/.contextrules
+!/knowledge.json
+!/README.md
+!/requirements.txt
+!/main.py
+!/config.py
+!/start.bat
+!/start.sh
+!/backend/
+!/core/
+!/models/
+!/frontend/
+!/docs/
+
+# Never publish these, even inside the folders above
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 *.egg-info/
-*.egg
+node_modules/
 dist/
 build/
-.eggs/
-
-# ── Environments ──────────────────────────────────────────────────────
 .env
+.env.*
+!.env.example
 .venv/
 venv/
-env/
-ENV/
-
-# ── Node / Frontend ──────────────────────────────────────────────────
-node_modules/
-frontend/dist/
-
-# ── IDE ───────────────────────────────────────────────────────────────
+.agent_brain/
+graphify-out/
+.ruff_cache/
+.pytest_cache/
 .idea/
 .vscode/
 *.swp
-*.swo
 *~
-
-# ── OS ────────────────────────────────────────────────────────────────
+*.log
+*.sqlite3
+*.db
 .DS_Store
 Thumbs.db
-ehthumbs.db
-
-# ── Project Runtime ──────────────────────────────────────────────────
-# User projects are created at runtime — don't track them
-projects/*/
-!projects/.gitkeep
-
-# ── Runtime Artifacts ────────────────────────────────────────────────
-.agent_brain/
-graphify-out/
-*.log
-server.log
-
-# Third-party reference copy (OpenCode, MIT) - re-fetch with the commit in reference/opencode/README_REFERENCE.md
-reference/opencode/packages/

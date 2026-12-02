@@ -13,3 +13,6 @@ pytest>=8.0.0
 PyPDF2>=3.0.0
 python-multipart>=0.0.6
 anthropic>=2.16
+
+ruff
+pyright
